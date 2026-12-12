@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Security Policy Generator & Risk Pipeline</title>
+    <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body>
+    <div id="app">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h1>Policy Generator</h1>
+                <span class="version">ISO 27001 · NIST CSF · PDPL</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#/overview" class="nav-item active" data-route="overview">Pipeline Overview</a>
+                <a href="#/upload" class="nav-item" data-route="upload">1. Data Upload &amp; AI Cleaning</a>
+                <a href="#/risk" class="nav-item" data-route="risk">2. Risk &amp; Probability Engine</a>
+                <a href="#/compliance" class="nav-item" data-route="compliance">3. Compliance Mapping</a>
+                <a href="#/policy" class="nav-item" data-route="policy">4. Policy Pack Generator</a>
+                <a href="#/access" class="nav-item" data-route="access">5. Access Tests, Incident &amp; Export</a>
+            </nav>
+            <div class="sidebar-footer">
+                <span id="ai-badge" class="badge badge-neutral">AI: local</span>
+            </div>
+        </aside>
+        <main class="main-content">
+            <header class="topbar">
+                <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+                <div class="topbar-title" id="page-title">Pipeline Overview</div>
+                <div class="topbar-actor" id="actor-label">Student</div>
+            </header>
+            <div id="page-content" class="page-content">
+                <div class="loading">Loading...</div>
+            </div>
+        </main>
+    </div>
+    <script src="/assets/js/app.js"></script>
+</body>
+</html>

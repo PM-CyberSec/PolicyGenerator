@@ -1,0 +1,11 @@
+Asset Name,Type,Owner,Dept,Classification,Value (EGP),Threat,Likelihood,Impact
+Patient Records Database,db,Dr. Sara Amin,it,confidencial,950000,unauthorised access to medical records,4,5
+Radiology PACS Server,server,Kareem Adel,it,Confidential,700000,ransomware,3,5
+Appointment Booking App,app,Nourhan Salah,operations,Internal,180000,sql injection,4,3
+Clinic WiFi Network,network device,IT Team,it,internal,90000,man in the middle,3,4
+Staff Laptops,endpoint,Hany Mansour,hr,internal,240000,phishing malware,4,3
+Laboratory Results DB,database,Dr. Yasmine Fathi,finance,secret,420000,data tampering,2,4
+Billing System,application,Accounts Dept,financial,confidential,300000,fraudulent transactions,3,4
+Backup Storage Appliance,physical server,IT Team,it,restricted,150000,physical theft,2,3
+Patient SMS Gateway,cloud service,Reem Khaled,marketing,internal,60000,sms spoofing,3,2
+Doctor Portal,app,Dr. Sara Amin,it,confidential,220000,session hijacking,4,4

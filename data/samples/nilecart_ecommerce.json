@@ -1,0 +1,38 @@
+{
+  "organization": {
+    "name": "NileCart E-Commerce",
+    "sector": "Retail / E-Commerce",
+    "description": "Online marketplace selling electronics and home appliances across Egypt via a web storefront and mobile app.",
+    "country": "Egypt",
+    "size": "Medium (120 employees)",
+    "budget_egp": 30000
+  },
+  "assets": [
+    {"asset_id": "A-001", "name": "Customer Orders Database", "type": "Database", "owner": "Heba Nour", "department": "IT", "classification": "Confidential", "value_egp": 850000, "cia_c": "High", "cia_i": "High", "cia_a": "High", "criticality": "Critical"},
+    {"asset_id": "A-002", "name": "Payment Gateway Service", "type": "Application", "owner": "Khaled Fathy", "department": "Finance", "classification": "Restricted", "value_egp": 1200000, "cia_c": "High", "cia_i": "High", "cia_a": "High", "criticality": "Critical"},
+    {"asset_id": "A-003", "name": "Customer PII Archive", "type": "Data", "owner": "Mona Adel", "department": "Operations", "classification": "Confidential", "value_egp": 600000, "cia_c": "High", "cia_i": "Medium", "cia_a": "Medium", "criticality": "High"},
+    {"asset_id": "A-004", "name": "Public Web Storefront", "type": "Application", "owner": "Youssef Sami", "department": "Sales", "classification": "Public", "value_egp": 300000, "cia_c": "Low", "cia_i": "Medium", "cia_a": "High", "criticality": "High"},
+    {"asset_id": "A-005", "name": "Warehouse Inventory System", "type": "Application", "owner": "Salma Magdy", "department": "Operations", "classification": "Internal", "value_egp": 250000, "cia_c": "Medium", "cia_i": "High", "cia_a": "Medium", "criticality": "Medium"},
+    {"asset_id": "A-006", "name": "Corporate Email (M365)", "type": "Cloud Service", "owner": "IT Department", "department": "IT", "classification": "Internal", "value_egp": 120000, "cia_c": "Medium", "cia_i": "Medium", "cia_a": "Medium", "criticality": "Medium"},
+    {"asset_id": "A-007", "name": "Marketing Analytics Warehouse", "type": "Database", "owner": "Dina Raouf", "department": "Marketing", "classification": "Confidential", "value_egp": 400000, "cia_c": "High", "cia_i": "Medium", "cia_a": "Low", "criticality": "Medium"}
+  ],
+  "data_flows": [
+    {"id": "DF-001", "name": "Checkout", "source": "Web Storefront", "destination": "Payment Gateway Service", "data_elements": ["card number", "billing address", "order items"], "protocol": "HTTPS/TLS 1.2+"},
+    {"id": "DF-002", "name": "Order Fulfilment", "source": "Customer Orders Database", "destination": "Warehouse Inventory System", "data_elements": ["order id", "SKU", "quantity"], "protocol": "Internal API"},
+    {"id": "DF-003", "name": "Analytics Feed", "source": "Customer Orders Database", "destination": "Marketing Analytics Warehouse", "data_elements": ["order totals", "product category"], "protocol": "nightly ETL"}
+  ],
+  "roles": [
+    {"id": "ROLE-001", "name": "Administrator", "description": "Full system administration, user and configuration management."},
+    {"id": "ROLE-002", "name": "Finance Manager", "description": "Approves payments, refunds and financial reports."},
+    {"id": "ROLE-003", "name": "Customer Service Agent", "description": "Views and updates customer orders and contact details."},
+    {"id": "ROLE-004", "name": "Auditor", "description": "Read-only access to logs, configurations and compliance records."}
+  ],
+  "risks": [
+    {"risk_id": "R-001", "title": "Payment card data breach", "asset_id": "A-002", "threat": "External attacker exploiting payment API", "vulnerability": "Weak input validation and missing WAF", "likelihood": 4, "impact": 5, "exposure_factor": 0.4, "aro": 0.6, "lef": [0.3, 0.6, 1.2], "lm": [200000, 500000, 1500000], "existing_controls": ["TLS encryption", "Basic WAF"]},
+    {"risk_id": "R-002", "title": "Customer PII leak from archive", "asset_id": "A-003", "threat": "Malicious insider or over-broad access", "vulnerability": "Excessive access rights, no data masking", "likelihood": 3, "impact": 5, "exposure_factor": 0.3, "aro": 0.4, "lef": [0.2, 0.4, 0.9], "lm": [150000, 400000, 1000000], "existing_controls": ["Annual access review"]},
+    {"risk_id": "R-003", "title": "Web storefront defacement / DDoS", "asset_id": "A-004", "threat": "Hacktivist or competitor", "vulnerability": "No rate limiting or DDoS protection", "likelihood": 4, "impact": 3, "exposure_factor": 0.2, "aro": 1.0, "lef": [0.5, 1.0, 2.0], "lm": [50000, 120000, 300000], "existing_controls": []},
+    {"risk_id": "R-004", "title": "Ransomware on corporate endpoints", "asset_id": "A-006", "threat": "Phishing-led ransomware", "vulnerability": "No EDR, infrequent backups", "likelihood": 3, "impact": 4, "exposure_factor": 0.5, "aro": 0.5, "lef": [0.2, 0.5, 1.0], "lm": [100000, 300000, 800000], "existing_controls": ["Antivirus", "Weekly backups"]},
+    {"risk_id": "R-005", "title": "Inventory data tampering", "asset_id": "A-005", "threat": "Internal fraud", "vulnerability": "No integrity checks on stock adjustments", "likelihood": 2, "impact": 3, "exposure_factor": 0.2, "aro": 0.3, "lef": [0.1, 0.3, 0.6], "lm": [30000, 80000, 200000], "existing_controls": ["Supervisor approval"]}
+  ],
+  "budget": {"total_egp": 30000, "currency": "EGP"}
+}
