@@ -1,0 +1,42 @@
+{
+  "organization": {
+    "name": "Nile Care",
+    "sector": "Healthcare / Hospitals",
+    "description": "Private hospital network operating three hospitals, outpatient clinics and a telemedicine service across Greater Cairo and Alexandria.",
+    "country": "Egypt",
+    "size": "Large (650 employees)",
+    "budget_egp": 60000
+  },
+  "assets": [
+    {"asset_id": "A-001", "name": "Electronic Health Records Database", "type": "Database", "owner": "Dr. Sara Amin", "department": "IT", "classification": "Confidential", "value_egp": 1500000, "cia_c": "High", "cia_i": "High", "cia_a": "High", "criticality": "Critical"},
+    {"asset_id": "A-002", "name": "Radiology PACS Server", "type": "Server", "owner": "Kareem Adel", "department": "Radiology", "classification": "Confidential", "value_egp": 900000, "cia_c": "High", "cia_i": "High", "cia_a": "High", "criticality": "Critical"},
+    {"asset_id": "A-003", "name": "Patient Billing & Insurance System", "type": "Application", "owner": "Mona Adel", "department": "Finance", "classification": "Restricted", "value_egp": 650000, "cia_c": "High", "cia_i": "High", "cia_a": "High", "criticality": "Critical"},
+    {"asset_id": "A-004", "name": "Telemedicine Portal", "type": "Application", "owner": "Nourhan Salah", "department": "Operations", "classification": "Internal", "value_egp": 420000, "cia_c": "Medium", "cia_i": "High", "cia_a": "High", "criticality": "High"},
+    {"asset_id": "A-005", "name": "Hospital WiFi & Medical IoT Network", "type": "Network Device", "owner": "IT Team", "department": "IT", "classification": "Internal", "value_egp": 260000, "cia_c": "Medium", "cia_i": "Medium", "cia_a": "High", "criticality": "High"},
+    {"asset_id": "A-006", "name": "Clinical Workstations & Laptops", "type": "Endpoint", "owner": "Hany Mansour", "department": "HR", "classification": "Internal", "value_egp": 380000, "cia_c": "Medium", "cia_i": "Medium", "cia_a": "High", "criticality": "Medium"},
+    {"asset_id": "A-007", "name": "Backup Storage Appliance", "type": "Storage", "owner": "IT Team", "department": "IT", "classification": "Restricted", "value_egp": 300000, "cia_c": "High", "cia_i": "High", "cia_a": "Medium", "criticality": "High"},
+    {"asset_id": "A-008", "name": "Pharmacy Inventory System", "type": "Application", "owner": "Salma Magdy", "department": "Pharmacy", "classification": "Internal", "value_egp": 210000, "cia_c": "Medium", "cia_i": "Medium", "cia_a": "Medium", "criticality": "Medium"}
+  ],
+  "data_flows": [
+    {"id": "DF-001", "name": "Patient Admission", "source": "Doctor Portal", "destination": "Electronic Health Records Database", "data_elements": ["patient name", "national ID", "diagnosis"], "protocol": "HTTPS/TLS 1.3"},
+    {"id": "DF-002", "name": "Radiology Imaging", "source": "Radiology PACS Server", "destination": "Electronic Health Records Database", "data_elements": ["DICOM images", "radiology report"], "protocol": "Internal DICOM/TLS"},
+    {"id": "DF-003", "name": "Telemedicine Consultation", "source": "Telemedicine Portal", "destination": "Electronic Health Records Database", "data_elements": ["consultation notes", "prescription"], "protocol": "HTTPS/TLS 1.3"},
+    {"id": "DF-004", "name": "Insurance Claim Submission", "source": "Patient Billing & Insurance System", "destination": "Insurance Clearinghouse", "data_elements": ["claim data", "procedure codes", "national ID"], "protocol": "HTTPS/SFTP"}
+  ],
+  "roles": [
+    {"id": "ROLE-001", "name": "Administrator", "description": "Full system administration, user provisioning and configuration management."},
+    {"id": "ROLE-002", "name": "Physician", "description": "Views and updates assigned patient records and orders diagnostics."},
+    {"id": "ROLE-003", "name": "Nurse", "description": "Records vitals, medication administration and care notes."},
+    {"id": "ROLE-004", "name": "Billing Officer", "description": "Processes invoices, insurance claims and patient payments."},
+    {"id": "ROLE-005", "name": "Auditor", "description": "Read-only access to logs, configurations and compliance records."}
+  ],
+  "risks": [
+    {"risk_id": "R-001", "title": "EHR patient data breach", "asset_id": "A-001", "threat": "External attacker using stolen clinician credentials", "vulnerability": "Weak MFA enforcement and over-broad record access", "likelihood": 4, "impact": 5, "exposure_factor": 0.4, "aro": 0.5, "lef": [0.3, 0.5, 1.0], "lm": [300000, 750000, 2000000], "existing_controls": ["TLS encryption", "Role-based access control"]},
+    {"risk_id": "R-002", "title": "Ransomware on radiology PACS", "asset_id": "A-002", "threat": "Phishing-led ransomware", "vulnerability": "Unpatched server OS and flat hospital network", "likelihood": 3, "impact": 5, "exposure_factor": 0.5, "aro": 0.5, "lef": [0.2, 0.4, 0.9], "lm": [250000, 600000, 1500000], "existing_controls": ["Nightly backups", "Endpoint antivirus"]},
+    {"risk_id": "R-003", "title": "Telemedicine portal session hijacking", "asset_id": "A-004", "threat": "Credential stuffing and session theft", "vulnerability": "No rate limiting or device binding", "likelihood": 4, "impact": 4, "exposure_factor": 0.2, "aro": 0.8, "lef": [0.3, 0.7, 1.4], "lm": [80000, 200000, 500000], "existing_controls": ["MFA for staff"]},
+    {"risk_id": "R-004", "title": "Insurance billing fraud", "asset_id": "A-003", "threat": "Malicious insider altering claims", "vulnerability": "Lack of segregation of duties", "likelihood": 3, "impact": 4, "exposure_factor": 0.25, "aro": 0.6, "lef": [0.2, 0.4, 0.8], "lm": [100000, 250000, 700000], "existing_controls": ["Supervisor approval"]},
+    {"risk_id": "R-005", "title": "Medical IoT network compromise", "asset_id": "A-005", "threat": "Attacker lateral movement from guest WiFi", "vulnerability": "Shared PSK and unsegmented VLANs", "likelihood": 3, "impact": 4, "exposure_factor": 0.35, "aro": 0.7, "lef": [0.2, 0.5, 1.1], "lm": [120000, 300000, 800000], "existing_controls": ["WPA2 Enterprise"]},
+    {"risk_id": "R-006", "title": "Backup data loss or theft", "asset_id": "A-007", "threat": "Physical theft or prolonged outage", "vulnerability": "Unencrypted offsite backup copies", "likelihood": 2, "impact": 4, "exposure_factor": 0.4, "aro": 0.3, "lef": [0.1, 0.25, 0.6], "lm": [90000, 200000, 500000], "existing_controls": ["Weekly backups"]}
+  ],
+  "budget": {"total_egp": 60000, "currency": "EGP"}
+}

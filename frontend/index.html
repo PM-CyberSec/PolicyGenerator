@@ -1,41 +1,177 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Security Policy Generator & Risk Pipeline</title>
-    <link rel="stylesheet" href="/assets/css/styles.css">
+    <meta name="description" content="Turn an organization scenario or raw data into an ISO 27001, NIST CSF 2.0 and Egyptian PDPL aligned security policy pack.">
+    <meta name="theme-color" content="#070d0b">
+    <title>PolicyForge — AI Security Policy Generator</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2310b981'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2306110c'/%3E%3Cpath d='M32 10l17 6v13c0 11-7 19-17 24-10-5-17-13-17-24V16l17-6z' fill='url(%23g)'/%3E%3Cpath d='M23 32l6 6 12-13' fill='none' stroke='%23041009' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('pf-theme');
+                if (saved === 'light' || saved === 'dark') {
+                    document.documentElement.dataset.theme = saved;
+                }
+            } catch (e) { /* ignore storage errors */ }
+        })();
+    </script>
+    <link rel="stylesheet" href="/assets/css/styles.css?v=20261220-pro2">
 </head>
 <body>
+    <!-- Inline icon sprite (no external icon font / CDN) -->
+    <svg xmlns="http://www.w3.org/2000/svg" class="icon-sprite" aria-hidden="true">
+        <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+        <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/></symbol>
+        <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-3z"/><path d="M9 12l2 2 4-4"/></symbol>
+        <symbol id="i-badge-check" viewBox="0 0 24 24"><path d="M12 3l2.2 1.7 2.8-.2.9 2.7 2.4 1.5-.9 2.7.9 2.7-2.4 1.5-.9 2.7-2.8-.2L12 21l-2.2-1.7-2.8.2-.9-2.7L3.7 15l.9-2.7-.9-2.7 2.4-1.5.9-2.7 2.8.2L12 3z"/><path d="M9 12l2 2 4-4"/></symbol>
+        <symbol id="i-file-text" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8l-5-5z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6M9 9h2"/></symbol>
+        <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9"/><path d="M16 5l3 3"/><path d="M14 7l3 3"/></symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15.5A8.5 8.5 0 018.5 4 8.5 8.5 0 1020 15.5z"/></symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+        <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2.3 5.7"/><path d="M20 4v7h-7"/></symbol>
+        <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></symbol>
+        <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></symbol>
+        <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+        <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+        <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l9 16H3L12 3z"/><path d="M12 9v5M12 17h.01"/></symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a1 1 0 01-1-1V4a1 1 0 011-1h10a1 1 0 011 1v1"/></symbol>
+        <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8V4z"/></symbol>
+        <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 17l9 5 9-5"/></symbol>
+        <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/></symbol>
+        <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.5a3 3 0 010 5.8"/><path d="M17 14.2c2.3.8 4 2.9 4 5.8"/></symbol>
+        <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l2.5-7 5 14L17 12h4"/></symbol>
+        <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18"/><path d="M16 14h2"/></symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+        <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></symbol>
+        <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+        <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+        <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+        <symbol id="i-wand" viewBox="0 0 24 24"><path d="M4 20l11-11"/><path d="M14 4l1 3 3 1-3 1-1 3-1-3-3-1 3-1 1-3z"/><path d="M19 13l.6 1.4L21 15l-1.4.6L19 17l-.6-1.4L17 15l1.4-.6L19 13z"/></symbol>
+        <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6 8v5l-4 2v-7L4 5z"/></symbol>
+        <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/></symbol>
+        <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M10 6H5a1 1 0 00-1 1v12a1 1 0 001 1h12a1 1 0 001-1v-5"/></symbol>
+        <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2V5z"/><path d="M4 21h15"/><path d="M8 7h7M8 11h7"/></symbol>
+        <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></symbol>
+    </svg>
+
     <div id="app">
         <aside class="sidebar" id="sidebar">
-            <div class="sidebar-header">
-                <h1>Policy Generator</h1>
-                <span class="version">ISO 27001 · NIST CSF · PDPL</span>
+            <div class="brand">
+                <div class="brand-logo" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24"><use href="#i-shield"></use></svg>
+                </div>
+                <div class="brand-text">
+                    <h1>Policy<span>Forge</span></h1>
+                    <span class="version">ISO 27001 · NIST CSF 2.0 · PDPL</span>
+                </div>
             </div>
-            <nav class="sidebar-nav">
-                <a href="#/overview" class="nav-item active" data-route="overview">Pipeline Overview</a>
-                <a href="#/upload" class="nav-item" data-route="upload">1. Data Upload &amp; AI Cleaning</a>
-                <a href="#/risk" class="nav-item" data-route="risk">2. Risk &amp; Probability Engine</a>
-                <a href="#/compliance" class="nav-item" data-route="compliance">3. Compliance Mapping</a>
-                <a href="#/policy" class="nav-item" data-route="policy">4. Policy Pack Generator</a>
-                <a href="#/access" class="nav-item" data-route="access">5. Access Tests, Incident &amp; Export</a>
+
+            <nav class="sidebar-nav" aria-label="Main navigation">
+                <div class="nav-section-label">Workspace</div>
+                <a href="#/overview" class="nav-item" data-route="overview">
+                    <span class="nav-icon"><svg class="icon" viewBox="0 0 24 24"><use href="#i-grid"></use></svg></span>
+                    <span class="nav-label">Pipeline Overview</span>
+                </a>
+
+                <div class="nav-section-label">Pipeline</div>
+                <a href="#/scenario" class="nav-item" data-route="scenario">
+                    <span class="nav-icon"><svg class="icon" viewBox="0 0 24 24"><use href="#i-sparkles"></use></svg></span>
+                    <span class="nav-label">AI Scenario Intake</span>
+                    <span class="nav-tag">AI</span>
+                </a>
+                <a href="#/upload" class="nav-item" data-route="upload" data-stage="upload">
+                    <span class="nav-icon"><svg class="icon" viewBox="0 0 24 24"><use href="#i-upload"></use></svg></span>
+                    <span class="nav-label">1. Data &amp; AI Cleaning</span>
+                    <span class="nav-status" aria-hidden="true"></span>
+                </a>
+                <a href="#/risk" class="nav-item" data-route="risk" data-stage="risk">
+                    <span class="nav-icon"><svg class="icon" viewBox="0 0 24 24"><use href="#i-activity"></use></svg></span>
+                    <span class="nav-label">2. Risk &amp; Probability</span>
+                    <span class="nav-status" aria-hidden="true"></span>
+                </a>
+                <a href="#/compliance" class="nav-item" data-route="compliance" data-stage="compliance">
+                    <span class="nav-icon"><svg class="icon" viewBox="0 0 24 24"><use href="#i-badge-check"></use></svg></span>
+                    <span class="nav-label">3. Compliance Mapping</span>
+                    <span class="nav-status" aria-hidden="true"></span>
+                </a>
+                <a href="#/policy" class="nav-item" data-route="policy" data-stage="policy">
+                    <span class="nav-icon"><svg class="icon" viewBox="0 0 24 24"><use href="#i-file-text"></use></svg></span>
+                    <span class="nav-label">4. Policy Pack</span>
+                    <span class="nav-status" aria-hidden="true"></span>
+                </a>
+                <a href="#/access" class="nav-item" data-route="access" data-stage="access">
+                    <span class="nav-icon"><svg class="icon" viewBox="0 0 24 24"><use href="#i-key"></use></svg></span>
+                    <span class="nav-label">5. Access, Incident &amp; Export</span>
+                    <span class="nav-status" aria-hidden="true"></span>
+                </a>
             </nav>
+
             <div class="sidebar-footer">
-                <span id="ai-badge" class="badge badge-neutral">AI: local</span>
+                <div class="ai-chip" id="ai-status" title="AI provider status">
+                    <span class="ai-dot"></span>
+                    <span class="ai-chip-text">Checking AI…</span>
+                </div>
+                <button class="btn btn-ghost btn-sm btn-block" data-action="reset">
+                    <svg class="icon" viewBox="0 0 24 24"><use href="#i-trash"></use></svg>
+                    Reset pipeline
+                </button>
             </div>
         </aside>
+
+        <div class="sidebar-scrim" data-action="toggle-sidebar" aria-hidden="true"></div>
+
         <main class="main-content">
             <header class="topbar">
-                <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
-                <div class="topbar-title" id="page-title">Pipeline Overview</div>
-                <div class="topbar-actor" id="actor-label">Student</div>
+                <button class="icon-btn menu-toggle" data-action="toggle-sidebar" aria-label="Toggle navigation">
+                    <svg class="icon" viewBox="0 0 24 24"><use href="#i-menu"></use></svg>
+                </button>
+                <div class="topbar-heading">
+                    <span class="topbar-eyebrow" id="page-eyebrow">Workspace</span>
+                    <h2 class="topbar-title" id="page-title">Pipeline Overview</h2>
+                </div>
+                <div class="topbar-actions">
+                    <div class="org-chip" id="org-chip" hidden>
+                        <span class="org-chip-dot"></span>
+                        <span id="org-chip-name"></span>
+                    </div>
+                    <div class="ai-chip ai-chip-top" id="ai-status-top">
+                        <span class="ai-dot"></span>
+                        <span class="ai-chip-text">AI</span>
+                    </div>
+                    <button class="icon-btn" data-action="toggle-theme" aria-label="Toggle light/dark theme" title="Toggle theme">
+                        <svg class="icon icon-sun" viewBox="0 0 24 24"><use href="#i-sun"></use></svg>
+                        <svg class="icon icon-moon" viewBox="0 0 24 24"><use href="#i-moon"></use></svg>
+                    </button>
+                </div>
             </header>
-            <div id="page-content" class="page-content">
-                <div class="loading">Loading...</div>
+
+            <div id="page-content" class="page-content" role="main">
+                <div class="loading-block">
+                    <div class="skeleton skeleton-title"></div>
+                    <div class="skeleton skeleton-card"></div>
+                    <div class="skeleton skeleton-card"></div>
+                </div>
             </div>
+
+            <footer class="app-footer">
+                <span>PolicyForge · academic security-policy pipeline</span>
+                <span class="footer-sep">·</span>
+                <span>Risk math is always deterministic Python</span>
+            </footer>
         </main>
     </div>
-    <script src="/assets/js/app.js"></script>
+
+    <div id="toasts" class="toast-stack" aria-live="polite" aria-atomic="false"></div>
+    <noscript>
+        <div class="noscript">PolicyForge needs JavaScript enabled to run.</div>
+    </noscript>
+    <script src="/assets/js/app.js?v=20261220-pro2"></script>
 </body>
 </html>

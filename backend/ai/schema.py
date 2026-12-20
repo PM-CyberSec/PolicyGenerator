@@ -20,6 +20,7 @@ normalisation helpers used by both the deterministic cleaner and the LLM path.
 """
 from __future__ import annotations
 
+import math
 import re
 
 # Canonical field aliases -> unified field name (case-insensitive, punctuation-insensitive).
@@ -132,12 +133,21 @@ def _to_float(value):
     if value is None or value == "":
         return None
     if isinstance(value, (int, float)):
-        return float(value)
-    s = str(value).replace(",", "").replace("EGP", "").replace("$", "").strip()
-    try:
-        return float(s)
-    except ValueError:
+        number = float(value)
+        percent = False
+    else:
+        s = str(value).replace(",", "").replace("EGP", "").replace("$", "").strip()
+        percent = s.endswith("%")
+        if percent:
+            s = s[:-1].strip()
+        try:
+            number = float(s)
+        except ValueError:
+            return None
+    if not math.isfinite(number):
         return None
+    # Reject NaN/Infinity so bad LLM or editor input can never reach math/JSON.
+    return number / 100.0 if percent else number
 
 
 def _to_level(value, default=3):

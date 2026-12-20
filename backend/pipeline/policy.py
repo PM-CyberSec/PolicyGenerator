@@ -121,7 +121,7 @@ def _top_themes(risk_analysis: dict, n: int = 2) -> list[str]:
             theme_score[theme] = theme_score.get(theme, 0) + score
     ranked = sorted(theme_score.items(), key=lambda kv: kv[1], reverse=True)
     themes = [t for t, _ in ranked if t in _SUPPORTING_BY_THEME]
-    return themes[:n] if themes else ["data", "access"]
+    return themes[:n] if themes else ["data", "endpoint"]
 
 
 def _owner_for(schema: dict) -> str:

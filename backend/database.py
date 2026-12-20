@@ -69,7 +69,12 @@ def load_state(org_key: str) -> dict:
         ).fetchone()
         if not row:
             return {}
-        return json.loads(row["state_json"])
+        try:
+            value = json.loads(row["state_json"])
+            return value if isinstance(value, dict) else {}
+        except (TypeError, ValueError):
+            # A corrupt row should not take the whole app down; treat it as empty.
+            return {}
     finally:
         conn.close()
 

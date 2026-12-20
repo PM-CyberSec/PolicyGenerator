@@ -1,0 +1,12 @@
+# Local environment / secrets — never commit real API keys
+.env
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local runtime state & generated artefacts
+data/pipeline.db
+data/uploads/
+exports/

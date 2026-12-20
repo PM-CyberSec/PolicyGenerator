@@ -32,6 +32,47 @@ def default_matrix():
     return m
 
 
+def _as_bool(value) -> bool:
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, (int, float)):
+        return bool(value)
+    if isinstance(value, str):
+        return value.strip().lower() in ("1", "true", "yes", "on")
+    return False
+
+
+def validate_matrix(matrix: dict) -> dict:
+    """Validate and normalise an access matrix submitted by the UI/API.
+
+    Returns a fresh 4x5 matrix containing only the configured roles/resources
+    and boolean permissions. Raises ``ValueError`` for a non-object payload.
+    """
+    if not isinstance(matrix, dict):
+        raise ValueError("matrix must be an object")
+    roles = config.ACCESS_ROLES_DEFAULT
+    resources = config.ACCESS_RESOURCES_DEFAULT
+    normalized = {}
+    for role in roles:
+        role_cell = matrix.get(role)
+        if role_cell is None:
+            role_cell = {}
+        if not isinstance(role_cell, dict):
+            raise ValueError(f"matrix['{role}'] must be an object")
+        normalized[role] = {}
+        for resource in resources:
+            resource_cell = role_cell.get(resource)
+            if resource_cell is None:
+                resource_cell = {}
+            if not isinstance(resource_cell, dict):
+                raise ValueError(f"matrix['{role}']['{resource}'] must be an object")
+            normalized[role][resource] = {
+                perm: _as_bool(resource_cell.get(perm, False))
+                for perm in _PERMS
+            }
+    return normalized
+
+
 def logic_rules(matrix: dict) -> list[dict]:
     """Return the 3 access-control logic rules evaluated against the matrix."""
     return [
@@ -158,12 +199,21 @@ def awareness_quiz() -> dict:
 
 def grade_quiz(answers: dict) -> dict:
     """Grade a quiz submission. answers = {question_id: selected_index}."""
+    if not isinstance(answers, dict):
+        answers = {}
     quiz = awareness_quiz()
     results = []
     score = 0
     for q in quiz["questions"]:
         selected = answers.get(str(q["id"]), answers.get(q["id"]))
-        correct = selected is not None and int(selected) == q["correct_index"]
+        selected_index = None
+        if selected is not None and not isinstance(selected, bool):
+            try:
+                selected_index = int(selected)
+            except (TypeError, ValueError):
+                selected_index = None
+        correct = (selected_index is not None
+                   and selected_index == q["correct_index"])
         if correct:
             score += 1
         results.append({"question_id": q["id"], "selected": selected,

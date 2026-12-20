@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PolicyForge — System Presentation · 5 Roles, 5 Students</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #070d0b;
+    --bg-soft: #0c1713;
+    --surface: rgba(21, 33, 28, .66);
+    --surface-2: rgba(26, 40, 34, .62);
+    --surface-3: rgba(34, 52, 44, .72);
+    --border: rgba(148, 190, 170, .16);
+    --border-strong: rgba(148, 190, 170, .30);
+    --text: #e6efea;
+    --text-strong: #f8fbf9;
+    --muted: #96aaa0;
+    --muted-2: #748a80;
+    --primary: #1ea672;
+    --primary-hover: #2bbf87;
+    --primary-soft: rgba(30, 166, 114, .14);
+    --accent: #2ba392;
+    --amber: #d9a441;
+    --red: #d96b6b;
+    --blue: #4a9fc4;
+    --violet: #9c8fd6;
+    --terracotta: #e08a72;
+    --shadow: 0 18px 48px rgba(0, 0, 0, .42);
+    --radius: 14px;
+    --mono: ui-monospace, "SFMono-Regular", "Cascadia Code", Menlo, Consolas, monospace;
+    --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.55;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(900px 560px at 8% -14%, rgba(30, 166, 114, .16), transparent 62%),
+      radial-gradient(760px 500px at 100% -8%, rgba(43, 163, 146, .10), transparent 56%),
+      radial-gradient(960px 680px at 50% 118%, rgba(30, 166, 114, .07), transparent 62%);
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: .5;
+    background-image:
+      linear-gradient(rgba(148, 190, 170, .035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 190, 170, .035) 1px, transparent 1px);
+    background-size: 46px 46px;
+    mask-image: radial-gradient(ellipse 85% 75% at 50% 0%, #000 25%, transparent 78%);
+    -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 0%, #000 25%, transparent 78%);
+  }
+
+  /* ---- Deck chrome ---- */
+  .progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    z-index: 50;
+    transition: width .3s ease;
+    box-shadow: 0 0 12px rgba(30, 166, 114, .35);
+  }
+
+  .top-brand {
+    position: fixed;
+    top: 16px;
+    left: 24px;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .02em;
+    color: var(--muted);
+    user-select: none;
+  }
+  .top-brand .mark {
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #1ea672, #1c9374 58%, #2a8f9e);
+    color: #03130c;
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .top-brand b { color: var(--text); font-weight: 750; }
+
+  .deck-footer {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 24px;
+    background: linear-gradient(180deg, transparent, rgba(7, 13, 11, .88) 45%);
+    pointer-events: none;
+  }
+  .deck-footer > * { pointer-events: auto; }
+  .footer-meta {
+    font-size: 11px;
+    color: var(--muted-2);
+    letter-spacing: .03em;
+    white-space: nowrap;
+  }
+  .footer-meta span { color: var(--muted); }
+
+  .nav-controls { display: flex; align-items: center; gap: 6px; }
+  .nav-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: background .15s, border-color .15s, transform .1s;
+  }
+  .nav-btn:hover { background: var(--surface-3); border-color: var(--border-strong); }
+  .nav-btn:active { transform: scale(.94); }
+  .nav-btn:disabled { opacity: .35; cursor: default; }
+  .nav-btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .slide-counter {
+    font-size: 11.5px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    min-width: 56px;
+    text-align: center;
+    user-select: none;
+  }
+  .slide-counter b { color: var(--text-strong); font-weight: 700; }
+
+  /* ---- Slides ---- */
+  .deck { position: relative; z-index: 1; height: 100vh; height: 100dvh; }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 54px clamp(20px, 4vw, 64px) 68px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: opacity .3s ease, transform .3s ease, visibility .3s;
+    overflow-y: auto;
+    pointer-events: none;
+  }
+  .slide.active {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    pointer-events: auto;
+    z-index: 2;
+  }
+  .slide-inner { width: min(1180px, 100%); margin: auto; }
+
+  /* ---- Type ---- */
+  h1, h2, h3, h4 { margin: 0; color: var(--text-strong); line-height: 1.18; letter-spacing: -.015em; }
+  h1 { font-size: clamp(34px, 5vw, 58px); font-weight: 800; }
+  h2 { font-size: clamp(24px, 3vw, 36px); font-weight: 760; }
+  h3 { font-size: clamp(15px, 1.35vw, 18px); font-weight: 700; }
+  h4 { font-size: 13px; font-weight: 700; }
+  p { margin: 0 0 10px; }
+  b, strong { color: var(--text-strong); font-weight: 650; }
+  code, .mono {
+    font-family: var(--mono);
+    font-size: .88em;
+    color: #9bdcc0;
+    background: rgba(30, 166, 114, .08);
+    border: 1px solid rgba(148, 190, 170, .12);
+    border-radius: 5px;
+    padding: 1px 5px;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    color: var(--primary-hover);
+    margin-bottom: 12px;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 18px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--primary);
+  }
+  .slide-head { margin-bottom: clamp(14px, 2.2vh, 24px); }
+  .slide-head p { color: var(--muted); max-width: 820px; font-size: clamp(13px, 1.15vw, 15.5px); margin: 8px 0 0; }
+  .kicker { color: var(--muted); font-size: clamp(13px, 1.15vw, 15.5px); }
+
+  /* ---- Glass cards & layout ---- */
+  .glass {
+    background: var(--surface);
+    background-image: linear-gradient(160deg, rgba(255, 255, 255, .035), transparent 46%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    padding: clamp(14px, 1.7vw, 20px);
+  }
+
+  .grid { display: grid; gap: clamp(10px, 1.3vw, 16px); }
+  .cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .align-start { align-items: start; }
+
+  .chip-row { display: flex; flex-wrap: wrap; gap: 7px; }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 650;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .chip.primary { color: var(--primary-hover); border-color: var(--border-strong); background: var(--primary-soft); }
+  .chip.amber { color: #e3be74; background: rgba(217, 164, 65, .12); border-color: rgba(217, 164, 65, .25); }
+  .chip.blue { color: #8cc4dd; background: rgba(74, 159, 196, .12); border-color: rgba(74, 159, 196, .24); }
+  .chip.red { color: #e79a9a; background: rgba(217, 107, 107, .12); border-color: rgba(217, 107, 107, .24); }
+  .chip.violet { color: #c3bbeb; background: rgba(156, 143, 214, .12); border-color: rgba(156, 143, 214, .24); }
+  .chip.terra { color: #efb2a0; background: rgba(224, 138, 114, .12); border-color: rgba(224, 138, 114, .24); }
+
+  /* ---- Role badges ---- */
+  .role-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: .02em;
+    border: 1px solid transparent;
+    white-space: nowrap;
+  }
+  .role-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .r1 { color: #6fd2c2; background: rgba(43, 163, 146, .14); border-color: rgba(43, 163, 146, .3); }
+  .r2 { color: #e3be74; background: rgba(217, 164, 65, .13); border-color: rgba(217, 164, 65, .28); }
+  .r3 { color: #c3bbeb; background: rgba(156, 143, 214, .13); border-color: rgba(156, 143, 214, .28); }
+  .r4 { color: #efb2a0; background: rgba(224, 138, 114, .13); border-color: rgba(224, 138, 114, .28); }
+  .r5 { color: #8cc4dd; background: rgba(74, 159, 196, .13); border-color: rgba(74, 159, 196, .28); }
+
+  /* ---- Title slide ---- */
+  .title-slide { text-align: left; }
+  .title-slide h1 span {
+    background: linear-gradient(135deg, #f8fbf9 10%, #6dd3ad 55%, #3b9eae 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .title-lead {
+    font-size: clamp(15px, 1.5vw, 19px);
+    color: var(--muted);
+    max-width: 820px;
+    margin: 14px 0 20px;
+    line-height: 1.55;
+  }
+  .title-lead b { color: var(--text); }
+  .team-strip {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: clamp(18px, 3vh, 30px);
+  }
+  .team-card {
+    padding: 12px 13px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    min-width: 0;
+  }
+  .team-card .dev { font-size: 10px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; color: var(--muted-2); }
+  .team-card .role-name { font-size: clamp(11.5px, 1.05vw, 13px); font-weight: 700; color: var(--text-strong); margin-top: 4px; line-height: 1.35; }
+  .team-card .role-scope { font-size: 10.5px; color: var(--muted); margin-top: 3px; }
+  .title-foot {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: clamp(16px, 2.6vh, 26px);
+    font-size: 11.5px;
+    color: var(--muted-2);
+  }
+  .kbd {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 5px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 10.5px;
+  }
+
+  /* ---- Agenda list ---- */
+  .agenda-item {
+    display: flex;
+    gap: 11px;
+    align-items: flex-start;
+    padding: 9px 11px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface-2);
+  }
+  .agenda-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    display: grid;
+    place-items: center;
+    flex: none;
+    font-size: 11px;
+    font-weight: 750;
+    background: var(--primary-soft);
+    color: var(--primary-hover);
+    border: 1px solid var(--border-strong);
+  }
+  .agenda-item h4 { margin: 1px 0 1px; font-size: 12.5px; }
+  .agenda-item p { margin: 0; font-size: 11px; color: var(--muted); line-height: 1.45; }
+
+  /* ---- Stats ---- */
+  .stat {
+    padding: 14px 15px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    min-width: 0;
+  }
+  .stat .num { font-size: clamp(22px, 2.6vw, 32px); font-weight: 800; letter-spacing: -.02em; color: var(--text-strong); line-height: 1.1; }
+  .stat .num em { font-style: normal; color: var(--primary-hover); }
+  .stat .lbl { font-size: 11px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+
+  /* ---- Bullet lists ---- */
+  .list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .list li {
+    position: relative;
+    padding-left: 15px;
+    font-size: clamp(12px, 1.05vw, 13.5px);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: .55em;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--primary);
+  }
+  .list li .muted { color: var(--muted); }
+  .list.muted li { color: var(--muted); }
+
+  .card-title-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+  .icon-box {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    background: var(--primary-soft);
+    border: 1px solid var(--border-strong);
+    color: var(--primary-hover);
+    flex: none;
+  }
+  .icon-box svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .card-note { color: var(--muted); font-size: 12px; line-height: 1.5; margin: 8px 0 0; }
+  .divider { height: 1px; background: var(--border); border: none; margin: 12px 0; }
+
+  /* ---- Pipeline cards ---- */
+  .pipeline-flow {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+    align-items: stretch;
+  }
+  .stage-card {
+    position: relative;
+    padding: 13px 12px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+  }
+  .stage-card .stage-no {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    background: var(--primary-soft);
+    color: var(--primary-hover);
+    font-size: 11px;
+    font-weight: 750;
+    border: 1px solid var(--border-strong);
+  }
+  .stage-card h3 { font-size: clamp(12.5px, 1.15vw, 14.5px); }
+  .stage-card .stage-io { font-size: 10.5px; color: var(--muted); line-height: 1.45; flex: 1; }
+  .stage-card .stage-io b { color: var(--text); font-weight: 600; }
+  .stage-card .role-badge { align-self: flex-start; }
+
+  /* ---- Architecture diagram ---- */
+  .arch {
+    display: grid;
+    grid-template-columns: 1.15fr 1.35fr 1.15fr;
+    gap: 12px;
+    align-items: stretch;
+  }
+  .arch-col { display: flex; flex-direction: column; gap: 10px; }
+  .arch-box {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface-2);
+    padding: 12px 13px;
+    min-width: 0;
+  }
+  .arch-box h4 { font-size: 12px; color: var(--text-strong); margin-bottom: 6px; display: flex; align-items: center; gap: 7px; }
+  .arch-box p { margin: 0; font-size: 11px; color: var(--muted); line-height: 1.45; }
+  .arch-box ul { margin: 0; padding: 0 0 0 14px; font-size: 11px; color: var(--muted); line-height: 1.55; }
+  .arch-box.primary { border-color: rgba(30, 166, 114, .35); background: rgba(30, 166, 114, .08); }
+  .arch-box.ai { border-style: dashed; border-color: rgba(156, 143, 214, .35); background: rgba(156, 143, 214, .06); }
+  .arch-label {
+    font-size: 9.5px;
+    font-weight: 750;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted-2);
+    margin-bottom: 2px;
+  }
+
+  /* ---- Tables ---- */
+  .table-wrap {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+  table { width: 100%; border-collapse: collapse; font-size: clamp(11px, 1vw, 12.5px); }
+  th, td { text-align: left; padding: 8px 11px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th {
+    font-size: 9.5px;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    color: var(--muted);
+    background: var(--surface-2);
+    font-weight: 750;
+    white-space: nowrap;
+  }
+  tr:last-child td { border-bottom: none; }
+  td .mods { font-family: var(--mono); font-size: 10px; color: var(--muted); line-height: 1.5; }
+  td strong { display: block; font-size: 12px; }
+  td .sub { color: var(--muted); font-size: 10.5px; }
+
+  /* ---- Timeline / steps ---- */
+  .phase-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 9px; }
+  .phase {
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: var(--surface-2);
+    padding: 11px 12px;
+    min-width: 0;
+  }
+  .phase .p-num { font-size: 9.5px; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; color: var(--primary-hover); }
+  .phase h4 { margin: 4px 0 4px; font-size: 12px; }
+  .phase p { margin: 0; font-size: 10.5px; color: var(--muted); line-height: 1.45; }
+
+  .takeaway { display: flex; gap: 11px; align-items: flex-start; }
+  .takeaway .t-num {
+    width: 28px; height: 28px; border-radius: 8px; flex: none;
+    display: grid; place-items: center;
+    font-size: 12px; font-weight: 800;
+    background: var(--primary-soft); color: var(--primary-hover);
+    border: 1px solid var(--border-strong);
+  }
+  .takeaway h3 { font-size: clamp(13px, 1.2vw, 15px); margin-bottom: 3px; }
+  .takeaway p { margin: 0; color: var(--muted); font-size: 12px; }
+
+  .callout {
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(30, 166, 114, .28);
+    background: rgba(30, 166, 114, .08);
+    color: var(--muted);
+    font-size: 11.5px;
+    line-height: 1.5;
+  }
+  .callout b { color: var(--text); }
+  .callout .c-mark { color: var(--primary-hover); font-weight: 800; flex: none; }
+
+  .owner-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+  .owner-head h2 { margin: 0; }
+  .owner-head .owner-sub { color: var(--muted); font-size: 12px; }
+
+  /* Compact layout for 768p-class projector/laptop screens */
+  @media (max-height: 820px) and (min-width: 981px) {
+    html, body { font-size: 13px; }
+    .slide { padding: 40px 38px 54px; }
+    .top-brand { top: 9px; left: 20px; font-size: 11px; }
+    .deck-footer { padding: 6px 20px; }
+    h2 { font-size: 27px; }
+    h3 { font-size: 14.5px; }
+    .slide-head { margin-bottom: 11px; }
+    .slide-head p { font-size: 12px; margin-top: 5px; }
+    .eyebrow { margin-bottom: 7px; font-size: 10px; }
+    .glass { padding: 12px 14px; }
+    .grid { gap: 9px; }
+    .slide .grid[style] { margin-top: 8px !important; }
+    .list { gap: 4px; }
+    .list li { font-size: 11.5px; line-height: 1.4; }
+    .stat { padding: 9px 11px; }
+    .stat .num { font-size: 21px; }
+    .stat .lbl { font-size: 9.5px; margin-top: 2px; }
+    .card-title-row { margin-bottom: 7px; }
+    .card-note { font-size: 10.5px; margin-top: 5px; }
+    .card-title-row .icon-box { width: 26px; height: 26px; }
+    .stage-card { padding: 9px; gap: 4px; }
+    .stage-card .stage-io { font-size: 9.5px; line-height: 1.38; }
+    .stage-card h3 { font-size: 12px; }
+    .arch-box { padding: 9px 11px; }
+    .arch-box p, .arch-box ul { font-size: 10px; line-height: 1.42; }
+    .arch-box h4 { font-size: 11px; margin-bottom: 4px; }
+    .phase { padding: 8px 9px; }
+    .phase h4 { font-size: 11px; margin: 2px 0; }
+    .phase p { font-size: 9.5px; line-height: 1.35; }
+    .agenda-item { padding: 6px 8px; gap: 8px; }
+    .agenda-item h4 { font-size: 11.5px; }
+    .agenda-item p { font-size: 10px; line-height: 1.35; }
+    .agenda-num { width: 21px; height: 21px; font-size: 10px; }
+    th, td { padding: 5px 8px; }
+    table { font-size: 10.5px; }
+    td strong { font-size: 11px; }
+    td .sub { font-size: 9.5px; }
+    td .mods { font-size: 9px; line-height: 1.4; }
+    .callout { padding: 8px 10px; font-size: 10.5px; line-height: 1.4; }
+    .title-lead { font-size: 15px; margin: 10px 0 14px; }
+    .team-strip { margin-top: 16px; gap: 8px; }
+    .team-card { padding: 9px 10px; }
+    .team-card .role-name { font-size: 11.5px; }
+    .team-card .role-scope { font-size: 9.5px; }
+    .title-foot { margin-top: 14px; font-size: 10.5px; }
+    .takeaway h3 { font-size: 13px; }
+    .takeaway p { font-size: 11px; }
+    .owner-head { margin-bottom: 9px; }
+  }
+
+  @media (max-height: 740px) and (min-width: 981px) {
+    .slide { padding-top: 32px; padding-bottom: 44px; }
+    .arch-col { gap: 7px; }
+    .arch-box { padding: 7px 9px; }
+    .arch-box p, .arch-box ul { line-height: 1.34; }
+    .slide-head { margin-bottom: 8px; }
+  }
+
+  @media (max-width: 980px) {
+    body { overflow: auto; }
+    .slide { padding: 64px 16px 78px; }
+    .cols-4, .cols-5, .pipeline-flow, .arch, .phase-row, .team-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cols-3 { grid-template-columns: 1fr; }
+    .top-brand { left: 14px; }
+  }
+  @media (max-width: 640px) {
+    .cols-2, .cols-4, .cols-5, .pipeline-flow, .arch, .phase-row, .team-strip { grid-template-columns: 1fr; }
+    .top-brand { display: none; }
+    .footer-meta { display: none; }
+    .deck-footer { justify-content: center; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+
+  @media print {
+    html, body { height: auto; overflow: visible; background: #070d0b; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body::before, body::after { display: none; }
+    .progress, .top-brand, .deck-footer { display: none !important; }
+    .deck { height: auto; }
+    .slide {
+      position: relative;
+      inset: auto;
+      display: flex !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+      transform: none !important;
+      min-height: 100vh;
+      page-break-after: always;
+      break-after: page;
+      overflow: visible;
+      padding: 28px 34px;
+    }
+    .slide:last-child { page-break-after: auto; break-after: auto; }
+    .glass, .arch-box, .stage-card { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="top-brand" aria-hidden="true">
+  <span class="mark">PF</span>
+  <span><b>PolicyForge</b> · System Presentation</span>
+</div>
+
+<main class="deck" id="deck">
+
+  <!-- ================= 1. TITLE ================= -->
+  <section class="slide active" data-title="Title">
+    <div class="slide-inner title-slide">
+      <span class="eyebrow">Security Policy Course Project · Academic Demo</span>
+      <h1><span>PolicyForge</span></h1>
+      <p class="title-lead">
+        An <b>AI-assisted security policy generator and deterministic risk pipeline</b>.
+        One organization's raw data goes in — a tailored, reviewable policy pack aligned to
+        ISO/IEC 27001:2022, NIST CSF 2.0 and Egyptian PDPL comes out.
+      </p>
+      <div class="chip-row">
+        <span class="chip primary">FastAPI + SQLite</span>
+        <span class="chip">Vanilla HTML/CSS/JS SPA</span>
+        <span class="chip">5-stage pipeline</span>
+        <span class="chip">Deterministic Python math</span>
+        <span class="chip">AI optional · offline fallback</span>
+      </div>
+
+      <div class="team-strip">
+        <div class="team-card">
+          <div class="dev">Student · ID 240102688</div>
+          <div class="role-name">Paula Maged</div>
+          <div class="role-scope">Data &amp; AI Engineer · Stage 1</div>
+        </div>
+        <div class="team-card">
+          <div class="dev">Student · ID 240102590</div>
+          <div class="role-name">Nady Emad</div>
+          <div class="role-scope">Risk &amp; Financial Engineer · Stage 2</div>
+        </div>
+        <div class="team-card">
+          <div class="dev">Student · ID 240102939</div>
+          <div class="role-name">Sam Malak</div>
+          <div class="role-scope">Compliance &amp; Policy Engineer · Stages 3–4</div>
+        </div>
+        <div class="team-card">
+          <div class="dev">Student · ID 240102843</div>
+          <div class="role-name">Omar Yasser</div>
+          <div class="role-scope">Access, Assurance &amp; Export Engineer · Stage 5</div>
+        </div>
+        <div class="team-card">
+          <div class="dev">Student · ID 240101817</div>
+          <div class="role-name">Ahmed Ehab</div>
+          <div class="role-scope">Platform &amp; Frontend Engineer · cross-cutting</div>
+        </div>
+      </div>
+
+      <div class="title-foot">
+        <span><span class="kbd">←</span> <span class="kbd">→</span> navigate</span>
+        <span>·</span>
+        <span><span class="kbd">F</span> fullscreen</span>
+        <span>·</span>
+        <span><span class="kbd">Home</span> / <span class="kbd">End</span> jump</span>
+        <span>·</span>
+        <span>15 slides</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 2. AGENDA ================= -->
+  <section class="slide" data-title="Agenda">
+    <div class="slide-inner">
+      <div class="slide-head">
+        <span class="eyebrow">Agenda</span>
+        <h2>Five workstreams, five student owners, one system</h2>
+        <p>Every student owns a vertical slice end-to-end — backend logic, API surface, UI integration and tests — against shared contracts.</p>
+      </div>
+
+      <div class="grid cols-2 align-start">
+        <div class="grid" style="gap:8px">
+          <div class="agenda-item">
+            <span class="agenda-num">1</span>
+            <div>
+              <h4>Data &amp; AI Engineering <span class="role-badge r1"><span class="dot"></span>Paula Maged · 240102688</span></h4>
+              <p>Scenario intake, file extraction, unified schema cleaning and the optional LLM with deterministic fallback.</p>
+            </div>
+          </div>
+          <div class="agenda-item">
+            <span class="agenda-num">2</span>
+            <div>
+              <h4>Risk &amp; Financial Modeling <span class="role-badge r2"><span class="dot"></span>Nady Emad · 240102590</span></h4>
+              <p>5×5 risk matrix, Poisson / PERT / Monte Carlo probability, SLE / ARO / ALE and budget-constrained controls.</p>
+            </div>
+          </div>
+          <div class="agenda-item">
+            <span class="agenda-num">3</span>
+            <div>
+              <h4>Compliance &amp; Policy Content <span class="role-badge r3"><span class="dot"></span>Sam Malak · 240102939</span></h4>
+              <p>ISO 27001:2022, NIST CSF 2.0 and Egyptian PDPL mapping; High-level, supporting and operational policy documents.</p>
+            </div>
+          </div>
+          <div class="agenda-item">
+            <span class="agenda-num">4</span>
+            <div>
+              <h4>Access Assurance &amp; Exports <span class="role-badge r4"><span class="dot"></span>Omar Yasser · 240102843</span></h4>
+              <p>Editable access matrix, logic rules and automated tests, incident timeline, quiz and DOCX/PDF/XLSX/JSON exports.</p>
+            </div>
+          </div>
+          <div class="agenda-item">
+            <span class="agenda-num">5</span>
+            <div>
+              <h4>Platform, API &amp; Frontend UX <span class="role-badge r5"><span class="dot"></span>Ahmed Ehab · 240101817</span></h4>
+              <p>FastAPI application, SQLite state, configuration, security headers, SPA shell, responsive glass design system.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid" style="gap:12px">
+          <div class="glass">
+            <div class="slide-head" style="margin-bottom:10px">
+              <span class="eyebrow" style="margin-bottom:6px">The whole system</span>
+              <h3 style="font-size:clamp(16px,1.5vw,20px)">What PolicyForge does</h3>
+            </div>
+            <ul class="list">
+              <li>Cleans messy organization data into <b>one unified schema</b> with human approval.</li>
+              <li>Turns risks into auditable numbers — probability, loss expectancy and optimal controls.</li>
+              <li>Maps every risk and control to <b>three allowed frameworks</b> with evidence.</li>
+              <li>Generates a <b>reviewable policy pack</b> with owners, scopes, KPIs and status workflow.</li>
+              <li>Tests access rules, rehearses incident response and exports the full evidence pack.</li>
+            </ul>
+          </div>
+          <div class="callout">
+            <span class="c-mark">◆</span>
+            <div><b>Core rule:</b> AI may only propose Stage-1 inputs. All risk, probability, financial and compliance math is deterministic Python in <code>backend/risk_engine/</code>.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 3. PROBLEM / SOLUTION ================= -->
+  <section class="slide" data-title="Problem & approach">
+    <div class="slide-inner">
+      <div class="slide-head">
+        <span class="eyebrow">Problem &amp; approach</span>
+        <h2>From generic templates to a recalculated policy pack</h2>
+        <p>Same tool + different raw data = a different, fully recalculated security program.</p>
+      </div>
+
+      <div class="grid cols-3 align-start">
+        <div class="glass">
+          <div class="card-title-row">
+            <span class="icon-box"><svg viewBox="0 0 24 24"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.6 2.4 17.3A1.6 1.6 0 0 0 3.8 19.7h16.4a1.6 1.6 0 0 0 1.4-2.4L13.7 3.6a1.95 1.95 0 0 0-3.4 0Z"/></svg></span>
+            <h3>The problem</h3>
+          </div>
+          <ul class="list">
+            <li>Security policies are copied from templates, not derived from the organization's real assets and risks.</li>
+            <li>Raw inventories are messy: inconsistent columns, typos, mixed classifications, spreadsheet exports.</li>
+            <li>Risk math, compliance frameworks and policy documents live in separate silos.</li>
+            <li>Manual consultation is slow and hard to audit or reproduce.</li>
+          </ul>
+        </div>
+
+        <div class="glass" style="border-color:rgba(30,166,114,.32)">
+          <div class="card-title-row">
+            <span class="icon-box"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <h3>The solution</h3>
+          </div>
+          <ul class="list">
+            <li><b>One pipeline:</b> clean → quantify risk → map compliance → draft policy → test access &amp; export.</li>
+            <li><b>Optional AI at intake only</b>, always with a deterministic offline fallback and human preview/approval.</li>
+            <li><b>Deterministic Python</b> computes every risk score, probability, financial figure and control choice.</li>
+            <li><b>Tailored output:</b> assets, risks, budget and chosen controls all shape the resulting policy pack.</li>
+          </ul>
+        </div>
+
+        <div class="glass">
+          <div class="card-title-row">
+            <span class="icon-box"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 10h16"/><path d="M10 10v10"/></svg></span>
+            <h3>Scope &amp; constraints</h3>
+          </div>
+          <ul class="list">
+            <li>Academic project, <b>no login</b>, <b>no Docker</b>, <b>no React</b> — vanilla HTML/CSS/JS SPA.</li>
+            <li>Exactly three frameworks: <b>ISO/IEC 27001:2022</b>, <b>NIST CSF 2.0</b>, <b>Egyptian PDPL (Law 151/2020)</b>.</li>
+            <li>Default security budget <b>EGP 30,000</b>; configurable per organization.</li>
+            <li>Runs offline with zero external frontend dependencies; AI keys live only in git-ignored <code>.env</code>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid cols-4" style="margin-top:14px">
+        <div class="stat"><div class="num">5</div><div class="lbl">pipeline stages, each persisted and guarded</div></div>
+        <div class="stat"><div class="num">3</div><div class="lbl">compliance frameworks, traceable mappings</div></div>
+        <div class="stat"><div class="num">3</div><div class="lbl">sample organizations ready to demo</div></div>
+        <div class="stat"><div class="num"><em>0</em></div><div class="lbl">external frontend libraries or CDNs</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 4. ARCHITECTURE ================= -->
+  <section class="slide" data-title="Architecture">
+    <div class="slide-inner">
+      <div class="slide-head">
+        <span class="eyebrow">System architecture</span>
+        <h2>A small, auditable stack</h2>
+        <p>Single-page frontend talks to one FastAPI service; every stage transforms and persists one SQLite state record.</p>
+      </div>
+
+      <div class="arch">
+        <div class="arch-col">
+          <div class="arch-label">Client</div>
+          <div class="arch-box primary">
+            <h4>Browser SPA <span class="role-badge r5" style="margin-left:auto">Ahmed</span></h4>
+            <p style="margin-bottom:6px">Hash-routed single page, 7 views, no build step.</p>
+            <ul>
+              <li>Overview · Scenario · Upload</li>
+              <li>Risk · Compliance · Policy</li>
+              <li>Access, Incident, Quiz &amp; Export</li>
+              <li>Inline SVG sprite, glass design system</li>
+              <li>Dark / light theme via <code>localStorage</code></li>
+            </ul>
+          </div>
+          <div class="arch-box">
+            <h4>Frontend safety</h4>
+            <p>All server/LLM text escaped with <code>esc()</code>; event delegation through <code>data-action</code>; loading, empty and error states.</p>
+          </div>
+          <div class="arch-box ai">
+            <h4>Optional AI provider</h4>
+            <p>Gemini or OpenAI for scenario intake, cleaning and optional drafting. Auto-falls back to the deterministic local heuristic when no key or on failure.</p>
+          </div>
+        </div>
+
+        <div class="arch-col">
+          <div class="arch-label">Server · Python / FastAPI</div>
+          <div class="arch-box">
+            <h4>REST API layer <span class="role-badge r5" style="margin-left:auto">Ahmed</span></h4>
+            <p>Request validation, stage guards, budget / upload limits, exception handlers, security headers, export streaming.</p>
+          </div>
+          <div class="arch-box primary">
+            <h4>5-stage pipeline</h4>
+            <div class="grid cols-5" style="gap:6px;margin-top:8px">
+              <div class="stage-card" style="padding:9px 8px;gap:4px"><span class="stage-no">1</span><h3 style="font-size:11px">Clean</h3><span class="role-badge r1" style="font-size:9px;padding:2px 6px">Paula</span></div>
+              <div class="stage-card" style="padding:9px 8px;gap:4px"><span class="stage-no">2</span><h3 style="font-size:11px">Risk</h3><span class="role-badge r2" style="font-size:9px;padding:2px 6px">Nady</span></div>
+              <div class="stage-card" style="padding:9px 8px;gap:4px"><span class="stage-no">3</span><h3 style="font-size:11px">Comply</h3><span class="role-badge r3" style="font-size:9px;padding:2px 6px">Sam</span></div>
+              <div class="stage-card" style="padding:9px 8px;gap:4px"><span class="stage-no">4</span><h3 style="font-size:11px">Policy</h3><span class="role-badge r3" style="font-size:9px;padding:2px 6px">Sam</span></div>
+              <div class="stage-card" style="padding:9px 8px;gap:4px"><span class="stage-no">5</span><h3 style="font-size:11px">Access</h3><span class="role-badge r4" style="font-size:9px;padding:2px 6px">Omar</span></div>
+            </div>
+            <p style="margin-top:9px">Each stage reads the previous stage's output; changing an upstream stage clears downstream stages.</p>
+          </div>
+          <div class="arch-box">
+            <h4>Deterministic math core <span class="role-badge r2" style="margin-left:auto">Nady</span></h4>
+            <p>Pure-Python scoring, probability distributions, financial formulas, residual risk and 0/1 knapsack control optimizer — no randomness from the LLM.</p>
+          </div>
+        </div>
+
+        <div class="arch-col">
+          <div class="arch-label">State &amp; outputs</div>
+          <div class="arch-box">
+            <h4>SQLite state store</h4>
+            <p style="margin-bottom:6px">One persisted current-organization state in <code>data/pipeline.db</code>.</p>
+            <ul>
+              <li>schema · risk · compliance</li>
+              <li>policy · access · export</li>
+              <li>GET <code>/api/state</code> hydrates the SPA</li>
+              <li>POST <code>/api/reset</code> starts clean</li>
+            </ul>
+          </div>
+          <div class="arch-box">
+            <h4>Evidence &amp; exports</h4>
+            <p>Final outputs available as DOCX, PDF, XLSX and JSON — policy pack, risk register and consolidated report.</p>
+          </div>
+          <div class="arch-box">
+            <h4>Three sample organizations</h4>
+            <p>NileCart E-Commerce (JSON) · NileCare Clinics (messy CSV) · Nile Care hospital network (JSON).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="chip-row" style="margin-top:12px">
+        <span class="chip primary">Deterministic boundary</span>
+        <span class="chip">Unified schema contract</span>
+        <span class="chip">Single source of truth: <code>/api/state</code></span>
+        <span class="chip">No auth · no external services required</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 5. PIPELINE MAP ================= -->
+  <section class="slide" data-title="Pipeline map">
+    <div class="slide-inner">
+      <div class="slide-head">
+        <span class="eyebrow">The 5-stage pipeline</span>
+        <h2>One flow from raw data to evidence</h2>
+        <p>Each stage has a clear input, deterministic processing and a persisted output that the next stage consumes.</p>
+      </div>
+
+      <div class="pipeline-flow">
+        <div class="stage-card">
+          <span class="stage-no">1</span>
+          <h3>Data Upload &amp; AI Cleaning</h3>
+          <div class="stage-io"><b>In:</b> JSON, CSV, XLSX, TXT, YAML, PDF, DOCX<br><b>Out:</b> unified schema, reviewed &amp; approved</div>
+          <span class="role-badge r1"><span class="dot"></span>Paula Maged · 240102688</span>
+        </div>
+        <div class="stage-card">
+          <span class="stage-no">2</span>
+          <h3>Risk &amp; Probability Engine</h3>
+          <div class="stage-io"><b>In:</b> approved assets, threats, likelihood/impact, budget<br><b>Out:</b> risk register, ALE, selected controls</div>
+          <span class="role-badge r2"><span class="dot"></span>Nady Emad · 240102590</span>
+        </div>
+        <div class="stage-card">
+          <span class="stage-no">3</span>
+          <h3>Compliance Mapping</h3>
+          <div class="stage-io"><b>In:</b> risks + chosen controls<br><b>Out:</b> evidence-backed mappings for 3 frameworks</div>
+          <span class="role-badge r3"><span class="dot"></span>Sam Malak · 240102939</span>
+        </div>
+        <div class="stage-card">
+          <span class="stage-no">4</span>
+          <h3>Policy Pack Generator</h3>
+          <div class="stage-io"><b>In:</b> risks, controls, compliance references<br><b>Out:</b> 4 reviewable policy documents</div>
+          <span class="role-badge r3"><span class="dot"></span>Sam Malak · 240102939</span>
+        </div>
+        <div class="stage-card">
+          <span class="stage-no">5</span>
+          <h3>Access, Incident &amp; Export</h3>
+          <div class="stage-io"><b>In:</b> org roles, resources, permissions, policies<br><b>Out:</b> tests, timeline, quiz, export files</div>
+          <span class="role-badge r4"><span class="dot"></span>Omar Yasser · 240102843</span>
+        </div>
+      </div>
+
+      <div class="grid cols-2" style="margin-top:14px">
+        <div class="glass">
+          <h3 style="margin-bottom:8px">Cross-cutting platform layer <span class="role-badge r5" style="margin-left:6px"><span class="dot"></span>Ahmed Ehab · 240101817</span></h3>
+          <ul class="list">
+            <li>Unified state persistence, stage dependency guards and downstream invalidation.</li>
+            <li>Security headers, upload size limits, finite-number validation, safe export filenames.</li>
+            <li>Hash-routed SPA that renders every stage with filters, badges, toasts and accessible controls.</li>
+          </ul>
+        </div>
+        <div class="glass">
+          <h3 style="margin-bottom:8px">Human-in-the-loop gates</h3>
+          <ul class="list">
+            <li><b>Stage 1:</b> AI scenario output is previewed and nothing changes until the user applies or approves the schema.</li>
+            <li><b>Stage 4:</b> every policy document moves through <span class="chip amber">Draft</span> → <span class="chip primary">Reviewed</span> → <span class="chip primary">Approved</span>.</li>
+            <li><b>Stage 5:</b> access matrix edits re-run the six automated tests immediately.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 6. DEV 1 ================= -->
+  <section class="slide" data-title="Paula Maged — Data & AI">
+    <div class="slide-inner">
+      <div class="owner-head">
+        <span class="role-badge r1" style="font-size:12px;padding:5px 12px"><span class="dot"></span>Student · Paula Maged · 240102688</span>
+        <h2>Data &amp; AI Engineer</h2>
+        <span class="owner-sub">Student ID 240102688 · Stage 1 · turns messy inputs into one reviewable schema</span>
+      </div>
+
+      <div class="grid cols-2 align-start">
+        <div class="glass">
+          <div class="card-title-row"><span class="icon-box"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></span><h3>Responsibilities</h3></div>
+          <ul class="list">
+            <li><b>Multi-format extraction</b> — JSON, CSV, XLSX, TXT, YAML, PDF and DOCX parsed into raw records.</li>
+            <li><b>Deterministic cleaner</b> — normalizes assets, classifications, departments, data flows, roles, risks and budget into one unified schema.</li>
+            <li><b>Optional AI provider</b> — Gemini/OpenAI cleaning with validation and automatic offline fallback.</li>
+            <li><b>Scenario intake</b> — plain-language organization descriptions become assets, roles, flows and risk inputs via LLM or deterministic keyword/sector/size/budget heuristic.</li>
+            <li><b>Preview before apply</b> — neither AI scenario results nor cleaned data mutate state until the user confirms.</li>
+          </ul>
+        </div>
+
+        <div class="grid" style="gap:12px">
+          <div class="glass">
+            <div class="card-title-row"><span class="icon-box"><svg viewBox="0 0 24 24"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg></span><h3>Modules &amp; deliverables</h3></div>
+            <ul class="list">
+              <li><code>backend/ai/extract.py</code> · <code>cleaner.py</code> · <code>schema.py</code></li>
+              <li><code>backend/ai/provider.py</code> · <code>scenario.py</code> (LLM + offline heuristic)</li>
+              <li>Endpoints: <code>/api/upload</code>, <code>/api/clean</code>, <code>/api/scenario</code>, <code>/api/scenario/apply</code>, <code>/api/samples</code></li>
+              <li>Sample organizations: NileCart E-Commerce, NileCare Clinics, Nile Care hospital network</li>
+              <li>Tests: <code>test_scenario.py</code>, cleaning pipeline tests</li>
+            </ul>
+          </div>
+          <div class="callout">
+            <span class="c-mark">◆</span>
+            <div><b>Interface contract:</b> produces the approved unified schema — <code>organization</code>, <code>assets</code>, <code>data_flows</code>, <code>roles</code>, <code>risks</code>, <code>budget</code> — consumed by Stage 2. AI never computes risk numbers.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 7. DEV 2 ================= -->
+  <section class="slide" data-title="Nady Emad — Risk & Financial">
+    <div class="slide-inner">
+      <div class="owner-head">
+        <span class="role-badge r2" style="font-size:12px;padding:5px 12px"><span class="dot"></span>Student · Nady Emad · 240102590</span>
+        <h2>Risk &amp; Financial Engineer</h2>
+        <span class="owner-sub">Student ID 240102590 · Stage 2 · pure deterministic math, no AI in the numbers</span>
+      </div>
+
+      <div class="grid cols-2 align-start">
+        <div class="glass">
+          <div class="card-title-row"><span class="icon-box"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></span><h3>Responsibilities</h3></div>
+          <ul class="list">
+            <li><b>Risk scoring</b> — 5×5 likelihood × impact matrix, risk bands and inherent / residual scores.</li>
+            <li><b>Probability modeling</b> — Poisson frequency, PERT three-point estimates and Monte Carlo simulation.</li>
+            <li><b>Financial analysis</b> — SLE = asset value × exposure factor; ARO; ALE = ARO × SLE.</li>
+            <li><b>Control selection</b> — 0/1 knapsack optimizer picks the best control set within the organization's EGP budget (default 30,000).</li>
+            <li><b>Control effectiveness &amp; residual risk</b> — quantifies risk reduction after chosen controls.</li>
+            <li><b>Validation</b> — finite-number and range guards reject malformed inputs.</li>
+          </ul>
+        </div>
+
+        <div class="grid" style="gap:12px">
+          <div class="grid cols-2" style="gap:10px">
+            <div class="stat"><div class="num"><em>5×5</em></div><div class="lbl">risk matrix &amp; bands</div></div>
+            <div class="stat"><div class="num">3</div><div class="lbl">probability methods: Poisson · PERT · Monte Carlo</div></div>
+            <div class="stat"><div class="num">EGP <em>30k</em></div><div class="lbl">default security budget for the optimizer</div></div>
+            <div class="stat"><div class="num"><em>0</em></div><div class="lbl">randomness from the LLM — math is deterministic</div></div>
+          </div>
+          <div class="glass">
+            <div class="card-title-row"><span class="icon-box"><svg viewBox="0 0 24 24"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg></span><h3>Modules &amp; deliverables</h3></div>
+            <ul class="list">
+              <li><code>backend/risk_engine/</code> — scoring, probability, poisson, pert, monte_carlo, financial, residual_risk, control_effectiveness, validation</li>
+              <li><code>backend/pipeline/risk.py</code> · <code>controls.py</code></li>
+              <li>Endpoints: <code>/api/analyze</code>, <code>/api/budget</code>; UI risk register &amp; matrix view</li>
+              <li>Tests: <code>test_risk_engine.py</code> and pipeline numerical checks</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 8. DEV 3 ================= -->
+  <section class="slide" data-title="Sam Malak — Compliance & Policy">
+    <div class="slide-inner">
+      <div class="owner-head">
+        <span class="role-badge r3" style="font-size:12px;padding:5px 12px"><span class="dot"></span>Student · Sam Malak · 240102939</span>
+        <h2>Compliance &amp; Policy Engineer</h2>
+        <span class="owner-sub">Student ID 240102939 · Stages 3–4 · traceability from quantified risk to an approved document</span>
+      </div>
+
+      <div class="grid cols-2 align-start">
+        <div class="glass">
+          <div class="card-title-row"><span class="icon-box"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.5 8.5 8 11 4.5-2.5 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>Stage 3 — Compliance mapping</h3></div>
+          <ul class="list">
+            <li>Maps risks and chosen controls to <b>ISO/IEC 27001:2022</b>, <b>NIST CSF 2.0</b> and <b>Egyptian PDPL (Law 151/2020)</b>.</li>
+            <li>Minimum six traceable, evidence-backed mappings per framework.</li>
+            <li>Each mapping links a control to a requirement with source citation and justification.</li>
+            <li>Strict scope: no out-of-scope frameworks (no EU AI Act, ISO 42001, NIST AI RMF or NIS2).</li>
+          </ul>
+          <hr class="divider">
+          <div class="card-title-row"><span class="icon-box"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h8"/></svg></span><h3>Stage 4 — Policy pack generator</h3></div>
+          <ul class="list">
+            <li><b>4 documents:</b> 1 High-Level Information Security Policy, 2 supporting policies selected from the organization's top risks, 1 operational procedure.</li>
+            <li>Each document contains owner, scope, policy statements, related risks/controls, ISO/PDPL references, KPIs and review status.</li>
+            <li>Human status workflow: <span class="chip amber">Draft</span> → <span class="chip primary">Reviewed</span> → <span class="chip primary">Approved</span>.</li>
+          </ul>
+        </div>
+
+        <div class="grid" style="gap:12px">
+          <div class="glass">
+            <h3 style="margin-bottom:8px">Framework coverage</h3>
+            <div class="grid cols-3" style="gap:9px">
+              <div class="stage-card" style="padding:11px"><span class="stage-no" style="width:auto;padding:0 7px">ISO</span><h3 style="font-size:12px">ISO/IEC 27001:2022</h3><div class="stage-io">Annex A control mapping with evidence.</div></div>
+              <div class="stage-card" style="padding:11px"><span class="stage-no" style="width:auto;padding:0 7px">CSF</span><h3 style="font-size:12px">NIST CSF 2.0</h3><div class="stage-io">Functions and categories linked to controls.</div></div>
+              <div class="stage-card" style="padding:11px"><span class="stage-no" style="width:auto;padding:0 7px">PDPL</span><h3 style="font-size:12px">Egyptian PDPL</h3><div class="stage-io">Law 151/2020 data-protection obligations.</div></div>
+            </div>
+          </div>
+          <div class="glass">
+            <div class="card-title-row"><span class="icon-box"><svg viewBox="0 0 24 24"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg></span><h3>Modules &amp; deliverables</h3></div>
+            <ul class="list">
+              <li><code>backend/pipeline/compliance.py</code> · <code>policy.py</code>; framework catalogs in <code>config.py</code></li>
+              <li>Endpoints: <code>/api/compliance</code>, <code>/api/policy</code>, <code>PUT /api/policy/{id}/status</code></li>
+              <li>UI: compliance coverage view with filters and evidence; policy pack cards with status actions</li>
+            </ul>
+          </div>
+          <div class="callout">
+            <span class="c-mark">◆</span>
+            <div><b>Interface contract:</b> consumes Stage 2 risks/controls and emits structured framework mappings + policy documents with stable IDs (<code>POL-001</code>…) and review statuses.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 9. DEV 4 ================= -->
+  <section class="slide" data-title="Omar Yasser — Access & Export">
+    <div class="slide-inner">
+      <div class="owner-head">
+        <span class="role-badge r4" style="font-size:12px;padding:5px 12px"><span class="dot"></span>Student · Omar Yasser · 240102843</span>
+        <h2>Access, Assurance &amp; Export Engineer</h2>
+        <span class="owner-sub">Student ID 240102843 · Stage 5 · prove the controls work and package the evidence</span>
+      </div>
+
+      <div class="grid cols-2 align-start">
+        <div class="glass">
+          <div class="card-title-row"><span class="icon-box"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><h3>Responsibilities</h3></div>
+          <ul class="list">
+            <li><b>Editable access matrix</b> — 4 roles × 5 resources with permissions read / write / modify / delete / approve.</li>
+            <li><b>Three logic rules</b> — e.g. separation of duties, least privilege and approval authority checks.</li>
+            <li><b>Six automated tests</b> — every matrix edit re-runs the suite and reports Pass/Fail with details.</li>
+            <li><b>Incident-response rehearsal</b> — mock incident timeline with phases, timestamps, actions and owners.</li>
+            <li><b>Awareness quiz</b> — 5 questions with scored feedback.</li>
+            <li><b>Export engine</b> — policy pack, risk register and final report as DOCX, PDF, XLSX and JSON with sanitized filenames.</li>
+          </ul>
+        </div>
+
+        <div class="grid" style="gap:12px">
+          <div class="grid cols-2" style="gap:10px">
+            <div class="stat"><div class="num"><em>4×5</em></div><div class="lbl">access matrix (roles × resources)</div></div>
+            <div class="stat"><div class="num">3</div><div class="lbl">logic rules enforced on edits</div></div>
+            <div class="stat"><div class="num">6</div><div class="lbl">automated access tests, instant re-run</div></div>
+            <div class="stat"><div class="num">4</div><div class="lbl">export formats: DOCX · PDF · XLSX · JSON</div></div>
+          </div>
+          <div class="glass">
+            <div class="card-title-row"><span class="icon-box"><svg viewBox="0 0 24 24"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg></span><h3>Modules &amp; deliverables</h3></div>
+            <ul class="list">
+              <li><code>backend/pipeline/access.py</code> · <code>exports.py</code></li>
+              <li>Endpoints: <code>/api/access</code>, <code>PUT /api/access/matrix</code>, <code>/api/incident</code>, <code>/api/quiz</code>, <code>/api/quiz/submit</code>, <code>/api/export/{kind}/{fmt}</code></li>
+              <li>UI: access matrix &amp; test results, incident timeline, quiz, export cards</li>
+            </ul>
+          </div>
+          <div class="callout">
+            <span class="c-mark">◆</span>
+            <div><b>Interface contract:</b> consumes policy documents + organization roles/resources; returns matrix state, test results, timeline, quiz and binary/text export streams.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 10. DEV 5 ================= -->
+  <section class="slide" data-title="Ahmed Ehab — Platform & Frontend">
+    <div class="slide-inner">
+      <div class="owner-head">
+        <span class="role-badge r5" style="font-size:12px;padding:5px 12px"><span class="dot"></span>Student · Ahmed Ehab · 240101817</span>
+        <h2>Platform &amp; Frontend Engineer</h2>
+        <span class="owner-sub">Student ID 240101817 · Cross-cutting · API, persistence, configuration and the product experience</span>
+      </div>
+
+      <div class="grid cols-2 align-start">
+        <div class="glass">
+          <div class="card-title-row"><span class="icon-box"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 18v3"/></svg></span><h3>Backend platform</h3></div>
+          <ul class="list">
+            <li><b>FastAPI application</b> — pipeline orchestration, stage guards, dependency invalidation, reset flow.</li>
+            <li><b>SQLite persistence</b> — load/save current organization state; seeded demo pipeline.</li>
+            <li><b>Configuration</b> — <code>.env</code> loader, AI provider status, limits, risk bands, currency.</li>
+            <li><b>Guardrails</b> — upload size limits, budget bounds, scenario length checks, safe export filenames, security headers, JSON error responses.</li>
+            <li><b>CLI entry</b> — <code>run.py</code> with port, <code>--reseed</code> and <code>--sample</code> flags.</li>
+          </ul>
+        </div>
+
+        <div class="glass">
+          <div class="card-title-row"><span class="icon-box"><svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M3 12h18"/><circle cx="12" cy="12" r="9"/></svg></span><h3>Frontend experience</h3></div>
+          <ul class="list">
+            <li><b>Hash-routed SPA</b> — 7 views: Overview, Scenario, Upload, Risk, Compliance, Policy, Access/Export.</li>
+            <li><b>Design system</b> — dark emerald glass theme + light theme, compact icons, inline SVG sprite, zero external dependencies.</li>
+            <li><b>Responsive shell</b> — collapsible mobile sidebar with scrim, sticky topbar, adaptive grids and tables.</li>
+            <li><b>Product states</b> — skeletons, empty/error states with retry, toasts, filters, search and modal-free review flows.</li>
+            <li><b>Safe rendering</b> — central escaping, event delegation via <code>data-action</code>, legacy aliases preserved.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid cols-2" style="margin-top:12px">
+        <div class="glass" style="padding:12px 15px">
+          <h4 style="color:var(--muted)">Key modules</h4>
+          <p class="mono" style="margin:6px 0 0;font-size:11.5px;line-height:1.7">backend/main.py · config.py · database.py · seed.py · run.py<br>frontend/index.html · assets/css/styles.css · assets/js/app.js</p>
+        </div>
+        <div class="glass" style="padding:12px 15px">
+          <h4 style="color:var(--muted)">Deliverables</h4>
+          <p style="margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.6">Integrated runnable app, demo seed data, test suite (58 tests), Selenium UI smoke coverage, README and setup docs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 11. WORK DISTRIBUTION MATRIX ================= -->
+  <section class="slide" data-title="Work distribution">
+    <div class="slide-inner">
+      <div class="slide-head">
+        <span class="eyebrow">Work distribution</span>
+        <h2>Who owns what</h2>
+        <p>Balanced ownership: every student carries one vertical slice through backend logic, API and UI contract, with cross-review on every change.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Student</th>
+              <th>Role</th>
+              <th>Stages / scope</th>
+              <th>Core modules &amp; deliverables</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="role-badge r1"><span class="dot"></span>Paula Maged</span><span class="sub">ID 240102688</span></td>
+              <td><strong>Data &amp; AI Engineer</strong><span class="sub">Intake &amp; cleaning</span></td>
+              <td>Stage 1 + AI scenario intake</td>
+              <td><span class="mods">backend/ai/* · data/samples/*</span><span class="sub">Unified schema, multi-format extraction, deterministic cleaner, LLM fallback, 3 sample orgs.</span></td>
+            </tr>
+            <tr>
+              <td><span class="role-badge r2"><span class="dot"></span>Nady Emad</span><span class="sub">ID 240102590</span></td>
+              <td><strong>Risk &amp; Financial Engineer</strong><span class="sub">Deterministic math</span></td>
+              <td>Stage 2</td>
+              <td><span class="mods">backend/risk_engine/* · pipeline/risk.py · controls.py</span><span class="sub">5×5 matrix, Poisson/PERT/Monte Carlo, SLE/ARO/ALE, residual risk, knapsack controls, risk tests.</span></td>
+            </tr>
+            <tr>
+              <td><span class="role-badge r3"><span class="dot"></span>Sam Malak</span><span class="sub">ID 240102939</span></td>
+              <td><strong>Compliance &amp; Policy Engineer</strong><span class="sub">Frameworks &amp; documents</span></td>
+              <td>Stages 3–4</td>
+              <td><span class="mods">pipeline/compliance.py · policy.py · config catalogs</span><span class="sub">ISO/NIST/PDPL evidence mapping, 4-document policy pack, Draft→Reviewed→Approved workflow.</span></td>
+            </tr>
+            <tr>
+              <td><span class="role-badge r4"><span class="dot"></span>Omar Yasser</span><span class="sub">ID 240102843</span></td>
+              <td><strong>Access &amp; Export Engineer</strong><span class="sub">Assurance &amp; evidence</span></td>
+              <td>Stage 5</td>
+              <td><span class="mods">pipeline/access.py · exports.py</span><span class="sub">4×5 access matrix, 3 rules, 6 automated tests, incident timeline, 5-question quiz, DOCX/PDF/XLSX/JSON exports.</span></td>
+            </tr>
+            <tr>
+              <td><span class="role-badge r5"><span class="dot"></span>Ahmed Ehab</span><span class="sub">ID 240101817</span></td>
+              <td><strong>Platform &amp; Frontend Engineer</strong><span class="sub">Integration &amp; UX</span></td>
+              <td>Cross-cutting / all stages</td>
+              <td><span class="mods">main.py · database.py · config.py · seed.py · run.py · frontend/*</span><span class="sub">REST API, SQLite state, guardrails, SPA shell, emerald glass UI, responsive navigation, integration tests &amp; docs.</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid cols-4" style="margin-top:12px">
+        <div class="stat" style="padding:10px 12px"><div class="lbl" style="margin:0"><b>~20% each</b> — balanced five-way effort split</div></div>
+        <div class="stat" style="padding:10px 12px"><div class="lbl" style="margin:0"><b>Vertical slices</b> — backend + API + UI + tests per owner</div></div>
+        <div class="stat" style="padding:10px 12px"><div class="lbl" style="margin:0"><b>Cross-review</b> — every module reviewed by a second student</div></div>
+        <div class="stat" style="padding:10px 12px"><div class="lbl" style="margin:0"><b>Shared on-call</b> — integration bugs fixed by the owning slice</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 12. COLLABORATION ================= -->
+  <section class="slide" data-title="Collaboration & contracts">
+    <div class="slide-inner">
+      <div class="slide-head">
+        <span class="eyebrow">Collaboration model</span>
+        <h2>Shared contracts let five students build one pipeline</h2>
+        <p>We agreed on data and API contracts first, then built vertical slices in parallel and integrated at fixed checkpoints.</p>
+      </div>
+
+      <div class="grid cols-2 align-start">
+        <div class="glass">
+          <div class="card-title-row"><span class="icon-box"><svg viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h10"/></svg></span><h3>Shared contracts</h3></div>
+          <ul class="list">
+            <li><b>Unified schema:</b> <code>organization</code>, <code>assets[]</code>, <code>data_flows[]</code>, <code>roles[]</code>, <code>risks[]</code>, <code>budget</code> — fixed keys and aliases normalized once in <code>schema.py</code>.</li>
+            <li><b>Single state API:</b> <code>GET /api/state</code> returns the persisted stage results; <code>/api/meta</code> exposes configuration, limits, risk bands and AI status.</li>
+            <li><b>Deterministic boundary:</b> AI output is treated as untrusted Stage-1 proposal and validated before state changes.</li>
+            <li><b>Frontend contract:</b> stable element IDs, <code>data-action</code> event delegation, legacy <code>window.*</code> aliases preserved, all dynamic text escaped.</li>
+            <li><b>Dependency rule:</b> upstream changes invalidate downstream stages through one helper, so stale results never leak.</li>
+          </ul>
+        </div>
+
+        <div class="glass">
+          <div class="card-title-row"><span class="icon-box"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><h3>Ways of working</h3></div>
+          <ul class="list">
+            <li><b>Contract-first:</b> agree schema keys, endpoint shapes and UI hooks before writing code.</li>
+            <li><b>Parallel slices:</b> each student builds their stage against fixtures from the shared schema.</li>
+            <li><b>Integration checkpoints:</b> wire slices into <code>main.py</code> and the SPA, run the full pipeline on all three samples.</li>
+            <li><b>Quality gate:</b> backend unit tests + API guard tests + Selenium UI smoke before a slice is “done”.</li>
+            <li><b>Definition of done:</b> deterministic behavior, error handling, accessible UI states, tests and docs updated.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="phase-row" style="margin-top:13px">
+        <div class="phase"><div class="p-num">Phase 1</div><h4>Contracts</h4><p>Schema, endpoints, UI IDs and deterministic boundary frozen.</p></div>
+        <div class="phase"><div class="p-num">Phase 2</div><h4>Core slices</h4><p>Paula cleaning, Nady risk math and Sam mapping built in parallel.</p></div>
+        <div class="phase"><div class="p-num">Phase 3</div><h4>Assurance</h4><p>Omar builds access tests, quiz, incident and export formats.</p></div>
+        <div class="phase"><div class="p-num">Phase 4</div><h4>Experience</h4><p>Ahmed builds API integration, SPA routes and the glass design system.</p></div>
+        <div class="phase"><div class="p-num">Phase 5</div><h4>Verify</h4><p>All samples, exports, tests and UI smoke pass together.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 13. QUALITY & GUARDRAILS ================= -->
+  <section class="slide" data-title="Quality, security & guardrails">
+    <div class="slide-inner">
+      <div class="slide-head">
+        <span class="eyebrow">Quality, security &amp; guardrails</span>
+        <h2>Built to be auditable, not just impressive</h2>
+        <p>The most important design decision is the boundary around AI and the validation at every entry point.</p>
+      </div>
+
+      <div class="grid cols-3 align-start">
+        <div class="glass">
+          <div class="card-title-row"><span class="icon-box"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.5 8.5 8 11 4.5-2.5 8-6 8-11V5l-8-3Z"/></svg></span><h3>Determinism &amp; review</h3></div>
+          <ul class="list">
+            <li>Risk, probability, financial and compliance math is <b>deterministic Python</b>.</li>
+            <li>AI is optional and used only to propose Stage-1 inputs or draft text.</li>
+            <li>Automatic offline fallback when no key is configured or a remote call fails.</li>
+            <li>Human approval gates: schema review, scenario preview, policy status workflow.</li>
+            <li>Risk input validation rejects non-finite numbers and out-of-range values.</li>
+          </ul>
+        </div>
+
+        <div class="glass">
+          <div class="card-title-row"><span class="icon-box"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><h3>Hardening</h3></div>
+          <ul class="list">
+            <li>Upload size limit and multi-file validation.</li>
+            <li>Budget bounds enforced on API and UI; scenario length guards.</li>
+            <li>Safe export filenames derived from organization name.</li>
+            <li>Security headers: <code>X-Content-Type-Options</code>, <code>X-Frame-Options</code>, <code>Referrer-Policy</code>, API <code>no-store</code>.</li>
+            <li>Secrets in git-ignored <code>.env</code>; no API keys in source or frontend.</li>
+            <li>HTML escaping of all server/LLM content before rendering.</li>
+          </ul>
+        </div>
+
+        <div class="glass">
+          <div class="card-title-row"><span class="icon-box"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><h3>Verification</h3></div>
+          <ul class="list">
+            <li><b>58 pytest tests</b> passing: risk engine, pipeline stages, scenario/API guards.</li>
+            <li><b>Selenium UI smoke:</b> scenario → full pipeline, exports 200, policy status update, access toggles, quiz, theme.</li>
+            <li>Clean browser console — no severe errors.</li>
+            <li>Desktop and mobile layout checks with no horizontal overflow.</li>
+            <li>Documented scope: only ISO 27001:2022, NIST CSF 2.0 and Egyptian PDPL.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid cols-5" style="margin-top:13px">
+        <div class="stat"><div class="num"><em>58</em></div><div class="lbl">automated backend tests passing</div></div>
+        <div class="stat"><div class="num"><em>100%</em></div><div class="lbl">of risk math deterministic Python</div></div>
+        <div class="stat"><div class="num"><em>3</em></div><div class="lbl">frameworks within scope — no extras</div></div>
+        <div class="stat"><div class="num"><em>2</em></div><div class="lbl">human review gates before policy approval</div></div>
+        <div class="stat"><div class="num"><em>0</em></div><div class="lbl">external frontend dependencies</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 14. DEMO & RESULTS ================= -->
+  <section class="slide" data-title="Demo & results">
+    <div class="slide-inner">
+      <div class="slide-head">
+        <span class="eyebrow">Demo &amp; results</span>
+        <h2>What the finished system produces</h2>
+        <p>Load any sample organization, run the pipeline, review every stage and download the evidence pack.</p>
+      </div>
+
+      <div class="grid cols-3 align-start">
+        <div class="glass">
+          <div class="card-title-row"><span class="icon-box"><svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2"/><path d="M3 7v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7"/><path d="M8 12h8"/></svg></span><h3>Three sample organizations</h3></div>
+          <ul class="list">
+            <li><b>NileCart E-Commerce</b> — online electronics retailer (JSON).</li>
+            <li><b>NileCare Clinics</b> — multi-clinic healthcare group with a messy CSV (typos, mixed case, inconsistent departments) to exercise cleaning.</li>
+            <li><b>Nile Care</b> — private hospital network with telemedicine, PACS, medical IoT and 6 clinical-data risks (JSON).</li>
+          </ul>
+          <p class="card-note">Scenario intake also accepts plain-language descriptions, with example prompts provided.</p>
+        </div>
+
+        <div class="glass">
+          <div class="card-title-row"><span class="icon-box"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></span><h3>Outputs per run</h3></div>
+          <ul class="list">
+            <li><b>Stage 1:</b> unified schema with organization, assets, flows, roles, risks and budget.</li>
+            <li><b>Stage 2:</b> risk register with inherent/residual scores, probability, ALE and selected controls within budget.</li>
+            <li><b>Stage 3:</b> traceable ISO/NIST/PDPL mappings for chosen controls.</li>
+            <li><b>Stage 4:</b> 4 policy documents with owners, KPIs, references and review status.</li>
+            <li><b>Stage 5:</b> access matrix + 6 tests, incident timeline, awareness quiz and exports.</li>
+          </ul>
+        </div>
+
+        <div class="glass">
+          <div class="card-title-row"><span class="icon-box"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/><path d="M8 15h3"/></svg></span><h3>Interface tour</h3></div>
+          <ul class="list">
+            <li><b>Overview:</b> pipeline progress, samples, AI status and stage cards.</li>
+            <li><b>Scenario:</b> natural-language intake with preview and confidence.</li>
+            <li><b>Upload:</b> drag/drop files, schema viewer and approval.</li>
+            <li><b>Risk:</b> metrics, matrix, budget editor, filters and sortable table.</li>
+            <li><b>Compliance &amp; Policy:</b> framework coverage, mappings and document review.</li>
+            <li><b>Access &amp; Export:</b> matrix editing, tests, incident, quiz, download cards.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid cols-4" style="margin-top:13px">
+        <div class="stat"><div class="num">5</div><div class="lbl">stages producing persisted, inspectable outputs</div></div>
+        <div class="stat"><div class="num">7</div><div class="lbl">SPA views in one hash-routed application</div></div>
+        <div class="stat"><div class="num">3</div><div class="lbl">framework mappings with evidence</div></div>
+        <div class="stat"><div class="num">58</div><div class="lbl">passing tests + end-to-end UI smoke</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 15. THANK YOU ================= -->
+  <section class="slide" data-title="Takeaways">
+    <div class="slide-inner">
+      <span class="eyebrow">Summary</span>
+      <h2 style="margin-bottom:6px">Three takeaways</h2>
+      <p class="kicker" style="color:var(--muted);max-width:760px;margin-bottom:18px">Five students, clear contracts, one deterministic pipeline — and a policy pack that can be traced back to its data.</p>
+
+      <div class="grid cols-3 align-start">
+        <div class="glass takeaway">
+          <span class="t-num">1</span>
+          <div>
+            <h3>One data contract, five owned slices</h3>
+            <p>Each student owns a vertical slice — Stage 1 intake, Stage 2 risk math, Stages 3–4 compliance &amp; policy, Stage 5 assurance &amp; exports, and the platform/frontend across all of them.</p>
+          </div>
+        </div>
+        <div class="glass takeaway">
+          <span class="t-num">2</span>
+          <div>
+            <h3>AI proposes, deterministic Python proves</h3>
+            <p>LLMs are optional helpers for intake and drafting with offline fallback. Scores, probabilities, ALE, control selection and compliance mappings are reproducible Python.</p>
+          </div>
+        </div>
+        <div class="glass takeaway">
+          <span class="t-num">3</span>
+          <div>
+            <h3>Raw data → reviewable policy pack</h3>
+            <p>Clean schema → quantified risks → mapped controls → approved policies → tested access &amp; exports, all in one five-stage pipeline with human gates.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass" style="margin-top:16px;text-align:center;padding:22px 18px">
+        <h2 style="font-size:clamp(22px,2.6vw,32px)">Thank you — questions?</h2>
+        <p style="margin:8px 0 0;color:var(--muted);font-size:13px">
+          PolicyForge · FastAPI + SQLite · Vanilla SPA · ISO/IEC 27001:2022 · NIST CSF 2.0 · Egyptian PDPL
+        </p>
+        <div class="chip-row" style="justify-content:center;margin-top:13px">
+          <span class="role-badge r1"><span class="dot"></span>Paula Maged · 240102688 · Data &amp; AI</span>
+          <span class="role-badge r2"><span class="dot"></span>Nady Emad · 240102590 · Risk &amp; Financial</span>
+          <span class="role-badge r3"><span class="dot"></span>Sam Malak · 240102939 · Compliance &amp; Policy</span>
+          <span class="role-badge r4"><span class="dot"></span>Omar Yasser · 240102843 · Access &amp; Export</span>
+          <span class="role-badge r5"><span class="dot"></span>Ahmed Ehab · 240101817 · Platform &amp; Frontend</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="deck-footer">
+  <div class="footer-meta">PolicyForge · <span>5 roles · 5 students</span> · Security Policy course project</div>
+  <div class="nav-controls">
+    <button class="nav-btn" id="prevBtn" type="button" aria-label="Previous slide" title="Previous (←)">
+      <svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+    </button>
+    <div class="slide-counter" id="counter" aria-live="polite"><b>1</b> / 15</div>
+    <button class="nav-btn" id="nextBtn" type="button" aria-label="Next slide" title="Next (→)">
+      <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
+    <button class="nav-btn" id="fullBtn" type="button" aria-label="Toggle fullscreen" title="Fullscreen (F)">
+      <svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+    </button>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const total = slides.length;
+  const progress = document.getElementById('progress');
+  const counter = document.getElementById('counter');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const fullBtn = document.getElementById('fullBtn');
+  let current = 0;
+
+  function show(index) {
+    const next = Math.max(0, Math.min(total - 1, index));
+    if (next === current && slides[next].classList.contains('active')) { updateChrome(); return; }
+    slides[current].classList.remove('active');
+    current = next;
+    slides[current].classList.add('active');
+    slides[current].scrollTop = 0;
+    updateChrome();
+    try { history.replaceState(null, '', '#slide-' + (current + 1)); } catch (e) { /* file:// ignore */ }
+  }
+
+  function updateChrome() {
+    progress.style.width = (((current + 1) / total) * 100) + '%';
+    counter.innerHTML = '<b>' + (current + 1) + '</b> / ' + total;
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === total - 1;
+  }
+
+  function next() { show(current + 1); }
+  function prev() { show(current - 1); }
+
+  prevBtn.addEventListener('click', prev);
+  nextBtn.addEventListener('click', next);
+
+  fullBtn.addEventListener('click', function () {
+    if (!document.fullscreenElement) {
+      if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+    } else if (document.exitFullscreen) {
+      document.exitFullscreen();
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    const tag = (e.target && e.target.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    switch (e.key) {
+      case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ':
+        e.preventDefault(); next(); break;
+      case 'ArrowLeft': case 'ArrowUp': case 'PageUp':
+        e.preventDefault(); prev(); break;
+      case 'Home': e.preventDefault(); show(0); break;
+      case 'End': e.preventDefault(); show(total - 1); break;
+      case 'f': case 'F':
+        e.preventDefault(); fullBtn.click(); break;
+      default: break;
+    }
+  });
+
+  // Touch swipe navigation
+  let touchX = null, touchY = null;
+  document.addEventListener('touchstart', function (e) {
+    if (e.touches.length !== 1) return;
+    touchX = e.touches[0].clientX;
+    touchY = e.touches[0].clientY;
+  }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    const dy = e.changedTouches[0].clientY - touchY;
+    touchX = touchY = null;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+      if (dx < 0) next(); else prev();
+    }
+  }, { passive: true });
+
+  // Restore slide from hash if present
+  const match = /^#slide-(\d+)$/.exec(location.hash || '');
+  if (match) {
+    const start = Math.max(0, Math.min(total - 1, parseInt(match[1], 10) - 1));
+    if (start !== 0) { slides[0].classList.remove('active'); current = start; slides[current].classList.add('active'); }
+  }
+  updateChrome();
+})();
+</script>
+</body>
+</html>

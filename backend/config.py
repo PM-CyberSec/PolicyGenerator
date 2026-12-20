@@ -28,16 +28,51 @@ DB_PATH = DATA_DIR / "pipeline.db"
 for _d in (DATA_DIR, SAMPLE_DIR, UPLOAD_DIR, EXPORT_DIR):
     _d.mkdir(parents=True, exist_ok=True)
 
+
+def _load_dotenv(path: Path) -> None:
+    """Load a local ``.env`` without making python-dotenv mandatory.
+
+    Real environment variables always win. Both ``GEMINI_API_KEY`` and the
+    shorter ``GEMINI_KEY`` alias are accepted by the provider layer.
+    """
+    if not path.exists():
+        return
+    try:
+        from dotenv import load_dotenv  # type: ignore
+
+        load_dotenv(path, override=False)
+        return
+    except Exception:
+        pass
+    # Minimal fallback parser (KEY=VALUE, # comments, optional quotes).
+    try:
+        for line in path.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, value = line.split("=", 1)
+            key = key.strip()
+            value = value.strip().strip('"').strip("'")
+            if key:
+                os.environ.setdefault(key, value)
+    except OSError:
+        return
+
+
+_load_dotenv(BASE_DIR / ".env")
+
 # --------------------------------------------------------------------------
 # Application metadata
 # --------------------------------------------------------------------------
 APP_NAME = "AI Security Policy Generator & Risk Pipeline"
-APP_VERSION = "2.0.0"
+APP_VERSION = "2.1.0"
 DEFAULT_ACTOR = "Student"  # local actor label; no login system
 CURRENCY = "EGP"
 
-# Upload limits
+# Upload / input limits
 MAX_UPLOAD_BYTES = 20 * 1024 * 1024  # 20 MB per file
+SCENARIO_MAX_CHARS = 6000
+SCENARIO_MIN_CHARS = 12
 
 # --------------------------------------------------------------------------
 # Risk scoring (5x5 matrix) — likelihood x impact, 1-5
@@ -145,11 +180,26 @@ ACCESS_RESOURCES_DEFAULT = [
 # --------------------------------------------------------------------------
 # Optional remote AI. Set via environment variables; never required.
 #   AI_PROVIDER=openai  -> OPENAI_API_KEY (optional OPENAI_MODEL, default gpt-4o-mini)
-#   AI_PROVIDER=gemini  -> GEMINI_API_KEY  (optional GEMINI_MODEL, default gemini-1.5-flash)
+#   AI_PROVIDER=gemini  -> GEMINI_API_KEY  (optional GEMINI_MODEL, default gemini-2.5-flash)
 #   AI_PROVIDER=local   -> offline deterministic cleaner (default; no key needed)
 # AI NEVER computes risk, probability, or financial math.
+#
+# Scenario intake has its own provider switch. "auto" uses the first configured
+# LLM (Gemini then OpenAI) and falls back to the deterministic heuristic.
+#   AI_SCENARIO_PROVIDER=auto | gemini | openai | local | none
 AI_PROVIDER = os.getenv("AI_PROVIDER", "local").strip().lower() or "local"
+AI_SCENARIO_PROVIDER = (
+    os.getenv("AI_SCENARIO_PROVIDER", "auto").strip().lower() or "auto"
+)
 AI_ENABLED = AI_PROVIDER != "none"
+AI_TIMEOUT = int(os.getenv("AI_TIMEOUT", "60") or 60)
+AI_MODEL = os.getenv("AI_MODEL", "").strip()
+
+# Hard cap for the control-selection budget (protects the knapsack optimiser
+# from pathological inputs). The UI default is EGP 30,000.
+MAX_BUDGET_EGP = 100_000_000
+
+# Upload limits are defined above; scenario limits are used by the API.
 
 
 def risk_band(score: int) -> dict:

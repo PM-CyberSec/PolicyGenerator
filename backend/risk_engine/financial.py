@@ -5,6 +5,8 @@ organisation's reporting currency (the sample organisation uses EGP).
 """
 from __future__ import annotations
 
+import math
+
 from . import validation
 
 
@@ -92,13 +94,33 @@ def optimize_control_selection(candidates, budget) -> dict:
         })
 
     # Knapsack DP over integer budget units (EGP, rounded).
-    cap = int(round(budget_v))
+    #
+    # A naive DP allocates O(budget) memory, so a user-supplied budget of
+    # EGP 100,000,000 would try to build a 100M-cell table (and an n x 100M
+    # boolean matrix). Scale the capacity down when the budget is large; the
+    # final actual cost is verified against the real budget afterwards.
+    MAX_CAPACITY = 200_000
+    raw_cap = max(0, int(round(budget_v)))
+    unit = 1
+    if raw_cap > MAX_CAPACITY:
+        unit = int(math.ceil(raw_cap / MAX_CAPACITY))
+    cap = raw_cap // unit
+
+    scaled_costs = []
+    for it in items:
+        scaled = int(round(it["cost"] / unit))
+        if it["cost"] > 0 and scaled == 0:
+            scaled = 1
+        scaled_costs.append(scaled)
+
     n = len(items)
     # dp[w] = best value achievable with capacity w.
     dp = [0.0] * (cap + 1)
     keep = [[False] * (cap + 1) for _ in range(n)]
     for i, it in enumerate(items):
-        c = int(round(it["cost"]))
+        c = scaled_costs[i]
+        if c > cap:
+            continue
         v = it["value"]
         for w in range(cap, c - 1, -1):
             cand = dp[w - c] + v
@@ -112,8 +134,20 @@ def optimize_control_selection(candidates, budget) -> dict:
     for i in range(n - 1, -1, -1):
         if keep[i][w]:
             chosen.append(items[i])
-            w -= int(round(items[i]["cost"]))
+            w -= scaled_costs[i]
     chosen.reverse()
+
+    # The scaling above can round individual costs up; drop the weakest value
+    # density items until the real EGP budget is respected.
+    def _total_cost(selection) -> float:
+        return sum(c["cost"] for c in selection)
+
+    while chosen and _total_cost(chosen) > budget_v:
+        drop = min(
+            chosen,
+            key=lambda c: (c["value"] / c["cost"]) if c["cost"] else float("inf"),
+        )
+        chosen.remove(drop)
 
     total_cost = round(sum(c["cost"] for c in chosen), 2)
     total_value = round(sum(c["value"] for c in chosen), 4)
