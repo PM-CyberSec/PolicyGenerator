@@ -1,0 +1,2035 @@
+{
+  "nilecart_ecommerce.json": {
+    "sample": "nilecart_ecommerce.json",
+    "sha256": "765ec2cfaeb39846b85c6474d8e1be36d45cb9267f528095c5d6c2adb56bb1d9",
+    "bytes": 5200,
+    "clean_provider": "local",
+    "problems": [],
+    "warnings": [],
+    "org": {
+      "name": "NileCart E-Commerce",
+      "sector": "Retail / E-Commerce",
+      "description": "Online marketplace selling electronics and home appliances across Egypt via a web storefront and mobile app.",
+      "country": "Egypt",
+      "size": "Medium (120 employees)",
+      "budget_egp": 30000.0
+    },
+    "counts": {
+      "assets": 7,
+      "risks": 5,
+      "flows": 3,
+      "roles": 4
+    },
+    "asset_types": [
+      "Application",
+      "Cloud Service",
+      "Data",
+      "Database"
+    ],
+    "assets": [
+      {
+        "id": "A-001",
+        "name": "Customer Orders Database",
+        "type": "Database",
+        "owner": "Heba Nour",
+        "department": "IT",
+        "classification": "Confidential",
+        "value_egp": 850000.0,
+        "cia_c": "High",
+        "cia_i": "High",
+        "cia_a": "High",
+        "criticality": "Critical"
+      },
+      {
+        "id": "A-002",
+        "name": "Payment Gateway Service",
+        "type": "Application",
+        "owner": "Khaled Fathy",
+        "department": "Finance",
+        "classification": "Restricted",
+        "value_egp": 1200000.0,
+        "cia_c": "High",
+        "cia_i": "High",
+        "cia_a": "High",
+        "criticality": "Critical"
+      },
+      {
+        "id": "A-003",
+        "name": "Customer PII Archive",
+        "type": "Data",
+        "owner": "Mona Adel",
+        "department": "Operations",
+        "classification": "Confidential",
+        "value_egp": 600000.0,
+        "cia_c": "High",
+        "cia_i": "Medium",
+        "cia_a": "Medium",
+        "criticality": "High"
+      },
+      {
+        "id": "A-004",
+        "name": "Public Web Storefront",
+        "type": "Application",
+        "owner": "Youssef Sami",
+        "department": "Sales",
+        "classification": "Public",
+        "value_egp": 300000.0,
+        "cia_c": "Low",
+        "cia_i": "Medium",
+        "cia_a": "High",
+        "criticality": "High"
+      },
+      {
+        "id": "A-005",
+        "name": "Warehouse Inventory System",
+        "type": "Application",
+        "owner": "Salma Magdy",
+        "department": "Operations",
+        "classification": "Internal",
+        "value_egp": 250000.0,
+        "cia_c": "Medium",
+        "cia_i": "High",
+        "cia_a": "Medium",
+        "criticality": "Medium"
+      },
+      {
+        "id": "A-006",
+        "name": "Corporate Email (M365)",
+        "type": "Cloud Service",
+        "owner": "IT Department",
+        "department": "IT",
+        "classification": "Internal",
+        "value_egp": 120000.0,
+        "cia_c": "Medium",
+        "cia_i": "Medium",
+        "cia_a": "Medium",
+        "criticality": "Medium"
+      },
+      {
+        "id": "A-007",
+        "name": "Marketing Analytics Warehouse",
+        "type": "Database",
+        "owner": "Dina Raouf",
+        "department": "Marketing",
+        "classification": "Confidential",
+        "value_egp": 400000.0,
+        "cia_c": "High",
+        "cia_i": "Medium",
+        "cia_a": "Low",
+        "criticality": "Medium"
+      }
+    ],
+    "risks": [
+      {
+        "id": "R-001",
+        "title": "Payment card data breach",
+        "asset_id": "A-002",
+        "likelihood": 4,
+        "impact": 5,
+        "inherent": 20,
+        "band": "Critical",
+        "residual": 6,
+        "residual_band": "Moderate",
+        "sle": 480000.0,
+        "ale": 288000.0,
+        "poisson_p1": 0.451188,
+        "mc_p90": 913120.52,
+        "mc_mean": 285430.86,
+        "mc_p95": 1005538.88
+      },
+      {
+        "id": "R-002",
+        "title": "Customer PII leak from archive",
+        "asset_id": "A-003",
+        "likelihood": 3,
+        "impact": 5,
+        "inherent": 15,
+        "band": "High",
+        "residual": 6,
+        "residual_band": "Moderate",
+        "sle": 180000.0,
+        "ale": 72000.0,
+        "poisson_p1": 0.32968,
+        "mc_p90": 203953.96,
+        "mc_mean": 75585.77,
+        "mc_p95": 341343.33
+      },
+      {
+        "id": "R-003",
+        "title": "Web storefront defacement / DDoS",
+        "asset_id": "A-004",
+        "likelihood": 4,
+        "impact": 3,
+        "inherent": 12,
+        "band": "High",
+        "residual": 6,
+        "residual_band": "Moderate",
+        "sle": 60000.0,
+        "ale": 60000.0,
+        "poisson_p1": 0.632121,
+        "mc_p90": 136046.72,
+        "mc_mean": 64165.03,
+        "mc_p95": 186423.77
+      },
+      {
+        "id": "R-004",
+        "title": "Ransomware on corporate endpoints",
+        "asset_id": "A-006",
+        "likelihood": 3,
+        "impact": 4,
+        "inherent": 12,
+        "band": "High",
+        "residual": 6,
+        "residual_band": "Moderate",
+        "sle": 60000.0,
+        "ale": 30000.0,
+        "poisson_p1": 0.393469,
+        "mc_p90": 70035.15,
+        "mc_mean": 30426.01,
+        "mc_p95": 118769.9
+      },
+      {
+        "id": "R-005",
+        "title": "Inventory data tampering",
+        "asset_id": "A-005",
+        "likelihood": 2,
+        "impact": 3,
+        "inherent": 6,
+        "band": "Moderate",
+        "residual": 4,
+        "residual_band": "Low",
+        "sle": 50000.0,
+        "ale": 15000.0,
+        "poisson_p1": 0.259182,
+        "mc_p90": 53593.51,
+        "mc_mean": 15319.56,
+        "mc_p95": 57808.15
+      }
+    ],
+    "summary": {
+      "risk_count": 5,
+      "total_annual_loss_expectancy": 465000.0,
+      "average_inherent_score": 13.0,
+      "average_residual_score": 5.6,
+      "risk_reduction_percent": 56.9
+    },
+    "selection": {
+      "budget": 30000.0,
+      "chosen_count": 6,
+      "total_cost": 29000.0,
+      "remaining": 1000.0,
+      "utilization": 96.67,
+      "chosen": [
+        {
+          "id": "C-02",
+          "name": "Web Vulnerability Scanning & Patching",
+          "category": "Preventive",
+          "cost": 5000.0,
+          "effectiveness": 0.6,
+          "risk_ids": [
+            "R-001",
+            "R-003"
+          ]
+        },
+        {
+          "id": "C-06",
+          "name": "Security Awareness & Phishing Training",
+          "category": "Preventive",
+          "cost": 3000.0,
+          "effectiveness": 0.5,
+          "risk_ids": [
+            "R-001",
+            "R-002",
+            "R-004"
+          ]
+        },
+        {
+          "id": "C-07",
+          "name": "Encrypted Offsite Backups",
+          "category": "Corrective",
+          "cost": 4500.0,
+          "effectiveness": 0.65,
+          "risk_ids": [
+            "R-003",
+            "R-004"
+          ]
+        },
+        {
+          "id": "C-09",
+          "name": "Database Integrity Monitoring",
+          "category": "Detective",
+          "cost": 4000.0,
+          "effectiveness": 0.55,
+          "risk_ids": [
+            "R-001",
+            "R-002",
+            "R-005"
+          ]
+        },
+        {
+          "id": "C-11",
+          "name": "Centralised Logging & SIEM",
+          "category": "Detective",
+          "cost": 7500.0,
+          "effectiveness": 0.7,
+          "risk_ids": [
+            "R-001",
+            "R-002",
+            "R-003",
+            "R-004",
+            "R-005"
+          ]
+        },
+        {
+          "id": "C-12",
+          "name": "Incident Response Plan & Retainer",
+          "category": "Corrective",
+          "cost": 5000.0,
+          "effectiveness": 0.6,
+          "risk_ids": [
+            "R-001",
+            "R-002",
+            "R-003",
+            "R-004"
+          ]
+        }
+      ]
+    },
+    "compliance": {
+      "total": 31,
+      "by_framework": {
+        "iso-27001": 12,
+        "nist-csf": 12,
+        "eg-pdpl": 7
+      },
+      "sample_mappings": [
+        {
+          "id": "M-001",
+          "framework": "iso-27001",
+          "requirement": "A.8.8",
+          "requirement_title": "Management of technical vulnerabilities.",
+          "control_id": "C-02",
+          "control_name": "Web Vulnerability Scanning & Patching",
+          "risk_ids": [
+            "R-001",
+            "R-003"
+          ],
+          "risk_titles": [
+            "Payment card data breach",
+            "Web storefront defacement / DDoS"
+          ],
+          "evidence": "Web Vulnerability Scanning & Patching (control C-02) addresses 2 risk(s)."
+        },
+        {
+          "id": "M-002",
+          "framework": "iso-27001",
+          "requirement": "A.8.29",
+          "requirement_title": "Security testing in development and acceptance.",
+          "control_id": "C-02",
+          "control_name": "Web Vulnerability Scanning & Patching",
+          "risk_ids": [
+            "R-001",
+            "R-003"
+          ],
+          "risk_titles": [
+            "Payment card data breach",
+            "Web storefront defacement / DDoS"
+          ],
+          "evidence": "Web Vulnerability Scanning & Patching (control C-02) addresses 2 risk(s)."
+        },
+        {
+          "id": "M-003",
+          "framework": "nist-csf",
+          "requirement": "ID.RA-01",
+          "requirement_title": "Vulnerabilities in assets are identified, validated and recorded.",
+          "control_id": "C-02",
+          "control_name": "Web Vulnerability Scanning & Patching",
+          "risk_ids": [
+            "R-001",
+            "R-003"
+          ],
+          "risk_titles": [
+            "Payment card data breach",
+            "Web storefront defacement / DDoS"
+          ],
+          "evidence": "Web Vulnerability Scanning & Patching (control C-02) addresses 2 risk(s)."
+        },
+        {
+          "id": "M-004",
+          "framework": "nist-csf",
+          "requirement": "PR.PS-02",
+          "requirement_title": "Software is maintained, replaced and removed.",
+          "control_id": "C-02",
+          "control_name": "Web Vulnerability Scanning & Patching",
+          "risk_ids": [
+            "R-001",
+            "R-003"
+          ],
+          "risk_titles": [
+            "Payment card data breach",
+            "Web storefront defacement / DDoS"
+          ],
+          "evidence": "Web Vulnerability Scanning & Patching (control C-02) addresses 2 risk(s)."
+        },
+        {
+          "id": "M-005",
+          "framework": "eg-pdpl",
+          "requirement": "Art. 7",
+          "requirement_title": "Controllers must implement appropriate technical and organisational security measures.",
+          "control_id": "C-02",
+          "control_name": "Web Vulnerability Scanning & Patching",
+          "risk_ids": [
+            "R-001",
+            "R-003"
+          ],
+          "risk_titles": [
+            "Payment card data breach",
+            "Web storefront defacement / DDoS"
+          ],
+          "evidence": "Web Vulnerability Scanning & Patching (control C-02) addresses 2 risk(s)."
+        },
+        {
+          "id": "M-006",
+          "framework": "iso-27001",
+          "requirement": "A.6.3",
+          "requirement_title": "Information security awareness, education and training.",
+          "control_id": "C-06",
+          "control_name": "Security Awareness & Phishing Training",
+          "risk_ids": [
+            "R-001",
+            "R-002",
+            "R-004"
+          ],
+          "risk_titles": [
+            "Payment card data breach",
+            "Customer PII leak from archive",
+            "Ransomware on corporate endpoints"
+          ],
+          "evidence": "Security Awareness & Phishing Training (control C-06) addresses 3 risk(s)."
+        },
+        {
+          "id": "M-007",
+          "framework": "iso-27001",
+          "requirement": "A.7.2.2",
+          "requirement_title": "ISO/IEC 27001:2022 control",
+          "control_id": "C-06",
+          "control_name": "Security Awareness & Phishing Training",
+          "risk_ids": [
+            "R-001",
+            "R-002",
+            "R-004"
+          ],
+          "risk_titles": [
+            "Payment card data breach",
+            "Customer PII leak from archive",
+            "Ransomware on corporate endpoints"
+          ],
+          "evidence": "Security Awareness & Phishing Training (control C-06) addresses 3 risk(s)."
+        },
+        {
+          "id": "M-008",
+          "framework": "nist-csf",
+          "requirement": "PR.AT-01",
+          "requirement_title": "Personnel are provided awareness and training.",
+          "control_id": "C-06",
+          "control_name": "Security Awareness & Phishing Training",
+          "risk_ids": [
+            "R-001",
+            "R-002",
+            "R-004"
+          ],
+          "risk_titles": [
+            "Payment card data breach",
+            "Customer PII leak from archive",
+            "Ransomware on corporate endpoints"
+          ],
+          "evidence": "Security Awareness & Phishing Training (control C-06) addresses 3 risk(s)."
+        }
+      ]
+    },
+    "policy": {
+      "count": 4,
+      "docs": [
+        {
+          "id": "POL-001",
+          "type": "High-Level Information Security Policy",
+          "title": "NileCart E-Commerce - Information Security Policy",
+          "owner": "Information Security Officer",
+          "status": "Draft",
+          "statements": 5,
+          "refs": 25,
+          "kpis": 3
+        },
+        {
+          "id": "POL-002",
+          "type": "Supporting Policy",
+          "title": "Data Classification & Personal Data Protection Policy",
+          "owner": "Information Security Officer",
+          "status": "Draft",
+          "statements": 4,
+          "refs": 21,
+          "kpis": 3
+        },
+        {
+          "id": "POL-003",
+          "type": "Supporting Policy",
+          "title": "Web Application Security Policy",
+          "owner": "Information Security Officer",
+          "status": "Draft",
+          "statements": 4,
+          "refs": 25,
+          "kpis": 3
+        },
+        {
+          "id": "POL-004",
+          "type": "Operational Procedure",
+          "title": "Incident Response & Escalation Procedure",
+          "owner": "Information Security Officer",
+          "status": "Draft",
+          "statements": 6,
+          "refs": 25,
+          "kpis": 2
+        }
+      ]
+    },
+    "access": {
+      "passed": 6,
+      "total": 6,
+      "tests": [
+        {
+          "id": "T-1",
+          "name": "Admin can read all resources",
+          "passed": true
+        },
+        {
+          "id": "T-2",
+          "name": "Auditor is read-only (Rule 1)",
+          "passed": true
+        },
+        {
+          "id": "T-3",
+          "name": "Financial approval restricted (Rule 2)",
+          "passed": true
+        },
+        {
+          "id": "T-4",
+          "name": "Employee cannot delete Audit Logs",
+          "passed": true
+        },
+        {
+          "id": "T-5",
+          "name": "Audit log write/delete separation (Rule 3)",
+          "passed": true
+        },
+        {
+          "id": "T-6",
+          "name": "Least privilege: Employee cannot approve",
+          "passed": true
+        }
+      ]
+    },
+    "mc_curve_top_risk": [
+      {
+        "loss": 0.0,
+        "probability_exceeding": 1.0
+      },
+      {
+        "loss": 0.0,
+        "probability_exceeding": 0.95
+      },
+      {
+        "loss": 0.0,
+        "probability_exceeding": 0.9
+      },
+      {
+        "loss": 0.0,
+        "probability_exceeding": 0.85
+      },
+      {
+        "loss": 0.0,
+        "probability_exceeding": 0.8
+      },
+      {
+        "loss": 0.0,
+        "probability_exceeding": 0.75
+      },
+      {
+        "loss": 0.0,
+        "probability_exceeding": 0.7
+      },
+      {
+        "loss": 0.0,
+        "probability_exceeding": 0.65
+      },
+      {
+        "loss": 0.0,
+        "probability_exceeding": 0.6
+      },
+      {
+        "loss": 0.0,
+        "probability_exceeding": 0.55
+      },
+      {
+        "loss": 0.0,
+        "probability_exceeding": 0.5
+      },
+      {
+        "loss": 0.0,
+        "probability_exceeding": 0.45
+      },
+      {
+        "loss": 423661.83,
+        "probability_exceeding": 0.4
+      },
+      {
+        "loss": 445729.53,
+        "probability_exceeding": 0.35
+      },
+      {
+        "loss": 468934.53,
+        "probability_exceeding": 0.3
+      },
+      {
+        "loss": 491866.26,
+        "probability_exceeding": 0.25
+      },
+      {
+        "loss": 514236.32,
+        "probability_exceeding": 0.2
+      },
+      {
+        "loss": 550368.53,
+        "probability_exceeding": 0.15
+      },
+      {
+        "loss": 913120.52,
+        "probability_exceeding": 0.1
+      },
+      {
+        "loss": 1005538.88,
+        "probability_exceeding": 0.05
+      },
+      {
+        "loss": 1905471.64,
+        "probability_exceeding": 0.0
+      }
+    ]
+  },
+  "nilecare_clinics.csv": {
+    "sample": "nilecare_clinics.csv",
+    "sha256": "449b035fec7171d70dd8580c43c9239627e737aee937f41a46dbd267957aa25c",
+    "bytes": 966,
+    "clean_provider": "local",
+    "problems": [],
+    "warnings": [],
+    "org": {
+      "name": "Nilecare Clinics",
+      "sector": "",
+      "description": "",
+      "country": "Egypt",
+      "size": "",
+      "budget_egp": 30000
+    },
+    "counts": {
+      "assets": 10,
+      "risks": 10,
+      "flows": 0,
+      "roles": 0
+    },
+    "asset_types": [
+      "Application",
+      "Cloud Service",
+      "Database",
+      "Endpoint",
+      "Network Device",
+      "Server"
+    ],
+    "assets": [
+      {
+        "id": "A-001",
+        "name": "Patient Records Database",
+        "type": "Database",
+        "owner": "Dr. Sara Amin",
+        "department": "IT",
+        "classification": "Confidential",
+        "value_egp": 950000.0,
+        "cia_c": "Medium",
+        "cia_i": "Medium",
+        "cia_a": "Medium",
+        "criticality": "Medium"
+      },
+      {
+        "id": "A-002",
+        "name": "Radiology PACS Server",
+        "type": "Server",
+        "owner": "Kareem Adel",
+        "department": "IT",
+        "classification": "Confidential",
+        "value_egp": 700000.0,
+        "cia_c": "Medium",
+        "cia_i": "Medium",
+        "cia_a": "Medium",
+        "criticality": "Medium"
+      },
+      {
+        "id": "A-003",
+        "name": "Appointment Booking App",
+        "type": "Application",
+        "owner": "Nourhan Salah",
+        "department": "Operations",
+        "classification": "Internal",
+        "value_egp": 180000.0,
+        "cia_c": "Medium",
+        "cia_i": "Medium",
+        "cia_a": "Medium",
+        "criticality": "Medium"
+      },
+      {
+        "id": "A-004",
+        "name": "Clinic WiFi Network",
+        "type": "Network Device",
+        "owner": "IT Team",
+        "department": "IT",
+        "classification": "Internal",
+        "value_egp": 90000.0,
+        "cia_c": "Medium",
+        "cia_i": "Medium",
+        "cia_a": "Medium",
+        "criticality": "Medium"
+      },
+      {
+        "id": "A-005",
+        "name": "Staff Laptops",
+        "type": "Endpoint",
+        "owner": "Hany Mansour",
+        "department": "HR",
+        "classification": "Internal",
+        "value_egp": 240000.0,
+        "cia_c": "Medium",
+        "cia_i": "Medium",
+        "cia_a": "Medium",
+        "criticality": "Medium"
+      },
+      {
+        "id": "A-006",
+        "name": "Laboratory Results DB",
+        "type": "Database",
+        "owner": "Dr. Yasmine Fathi",
+        "department": "Finance",
+        "classification": "Secret",
+        "value_egp": 420000.0,
+        "cia_c": "Medium",
+        "cia_i": "Medium",
+        "cia_a": "Medium",
+        "criticality": "Medium"
+      },
+      {
+        "id": "A-007",
+        "name": "Billing System",
+        "type": "Application",
+        "owner": "Accounts Dept",
+        "department": "Finance",
+        "classification": "Confidential",
+        "value_egp": 300000.0,
+        "cia_c": "Medium",
+        "cia_i": "Medium",
+        "cia_a": "Medium",
+        "criticality": "Medium"
+      },
+      {
+        "id": "A-008",
+        "name": "Backup Storage Appliance",
+        "type": "Server",
+        "owner": "IT Team",
+        "department": "IT",
+        "classification": "Restricted",
+        "value_egp": 150000.0,
+        "cia_c": "Medium",
+        "cia_i": "Medium",
+        "cia_a": "Medium",
+        "criticality": "Medium"
+      },
+      {
+        "id": "A-009",
+        "name": "Patient SMS Gateway",
+        "type": "Cloud Service",
+        "owner": "Reem Khaled",
+        "department": "Marketing",
+        "classification": "Internal",
+        "value_egp": 60000.0,
+        "cia_c": "Medium",
+        "cia_i": "Medium",
+        "cia_a": "Medium",
+        "criticality": "Medium"
+      },
+      {
+        "id": "A-010",
+        "name": "Doctor Portal",
+        "type": "Application",
+        "owner": "Dr. Sara Amin",
+        "department": "IT",
+        "classification": "Confidential",
+        "value_egp": 220000.0,
+        "cia_c": "Medium",
+        "cia_i": "Medium",
+        "cia_a": "Medium",
+        "criticality": "Medium"
+      }
+    ],
+    "risks": [
+      {
+        "id": "R-001",
+        "title": "unauthorised access to medical records",
+        "asset_id": "A-001",
+        "likelihood": 4,
+        "impact": 5,
+        "inherent": 20,
+        "band": "Critical",
+        "residual": 9,
+        "residual_band": "Moderate",
+        "sle": 380000.0,
+        "ale": 285000.0,
+        "poisson_p1": 0.527633,
+        "mc_p90": 757681.34,
+        "mc_mean": 271509.94,
+        "mc_p95": 836239.3
+      },
+      {
+        "id": "R-002",
+        "title": "ransomware",
+        "asset_id": "A-002",
+        "likelihood": 3,
+        "impact": 5,
+        "inherent": 15,
+        "band": "High",
+        "residual": 6,
+        "residual_band": "Moderate",
+        "sle": 210000.0,
+        "ale": 105000.0,
+        "poisson_p1": 0.393469,
+        "mc_p90": 253835.77,
+        "mc_mean": 110253.37,
+        "mc_p95": 417614.15
+      },
+      {
+        "id": "R-003",
+        "title": "sql injection",
+        "asset_id": "A-003",
+        "likelihood": 4,
+        "impact": 3,
+        "inherent": 12,
+        "band": "High",
+        "residual": 6,
+        "residual_band": "Moderate",
+        "sle": 72000.0,
+        "ale": 54000.0,
+        "poisson_p1": 0.527633,
+        "mc_p90": 143588.27,
+        "mc_mean": 51296.21,
+        "mc_p95": 155081.01
+      },
+      {
+        "id": "R-004",
+        "title": "man in the middle",
+        "asset_id": "A-004",
+        "likelihood": 3,
+        "impact": 4,
+        "inherent": 12,
+        "band": "High",
+        "residual": 12,
+        "residual_band": "High",
+        "sle": 27000.0,
+        "ale": 13500.0,
+        "poisson_p1": 0.393469,
+        "mc_p90": 31515.82,
+        "mc_mean": 13691.71,
+        "mc_p95": 53446.45
+      },
+      {
+        "id": "R-005",
+        "title": "phishing malware",
+        "asset_id": "A-005",
+        "likelihood": 4,
+        "impact": 3,
+        "inherent": 12,
+        "band": "High",
+        "residual": 6,
+        "residual_band": "Moderate",
+        "sle": 96000.0,
+        "ale": 72000.0,
+        "poisson_p1": 0.527633,
+        "mc_p90": 194984.18,
+        "mc_mean": 73245.35,
+        "mc_p95": 217446.58
+      },
+      {
+        "id": "R-006",
+        "title": "data tampering",
+        "asset_id": "A-006",
+        "likelihood": 2,
+        "impact": 4,
+        "inherent": 8,
+        "band": "Moderate",
+        "residual": 6,
+        "residual_band": "Moderate",
+        "sle": 84000.0,
+        "ale": 21000.0,
+        "poisson_p1": 0.221199,
+        "mc_p90": 86268.02,
+        "mc_mean": 23450.86,
+        "mc_p95": 93416.29
+      },
+      {
+        "id": "R-007",
+        "title": "fraudulent transactions",
+        "asset_id": "A-007",
+        "likelihood": 3,
+        "impact": 4,
+        "inherent": 12,
+        "band": "High",
+        "residual": 9,
+        "residual_band": "Moderate",
+        "sle": 90000.0,
+        "ale": 45000.0,
+        "poisson_p1": 0.393469,
+        "mc_p90": 102816.98,
+        "mc_mean": 43157.84,
+        "mc_p95": 180793.24
+      },
+      {
+        "id": "R-008",
+        "title": "physical theft",
+        "asset_id": "A-008",
+        "likelihood": 2,
+        "impact": 3,
+        "inherent": 6,
+        "band": "Moderate",
+        "residual": 4,
+        "residual_band": "Low",
+        "sle": 30000.0,
+        "ale": 7500.0,
+        "poisson_p1": 0.221199,
+        "mc_p90": 31188.64,
+        "mc_mean": 7795.82,
+        "mc_p95": 34467.12
+      },
+      {
+        "id": "R-009",
+        "title": "sms spoofing",
+        "asset_id": "A-009",
+        "likelihood": 3,
+        "impact": 2,
+        "inherent": 6,
+        "band": "Moderate",
+        "residual": 6,
+        "residual_band": "Moderate",
+        "sle": 18000.0,
+        "ale": 9000.0,
+        "poisson_p1": 0.393469,
+        "mc_p90": 20847.8,
+        "mc_mean": 8728.48,
+        "mc_p95": 36473.77
+      },
+      {
+        "id": "R-010",
+        "title": "session hijacking",
+        "asset_id": "A-010",
+        "likelihood": 4,
+        "impact": 4,
+        "inherent": 16,
+        "band": "High",
+        "residual": 16,
+        "residual_band": "High",
+        "sle": 88000.0,
+        "ale": 66000.0,
+        "poisson_p1": 0.527633,
+        "mc_p90": 180506.82,
+        "mc_mean": 67426.29,
+        "mc_p95": 250058.5
+      }
+    ],
+    "summary": {
+      "risk_count": 10,
+      "total_annual_loss_expectancy": 678000.0,
+      "average_inherent_score": 11.9,
+      "average_residual_score": 8.0,
+      "risk_reduction_percent": 32.8
+    },
+    "selection": {
+      "budget": 30000.0,
+      "chosen_count": 6,
+      "total_cost": 29000.0,
+      "remaining": 1000.0,
+      "utilization": 96.67,
+      "chosen": [
+        {
+          "id": "C-02",
+          "name": "Web Vulnerability Scanning & Patching",
+          "category": "Preventive",
+          "cost": 5000.0,
+          "effectiveness": 0.6,
+          "risk_ids": [
+            "R-003"
+          ]
+        },
+        {
+          "id": "C-06",
+          "name": "Security Awareness & Phishing Training",
+          "category": "Preventive",
+          "cost": 3000.0,
+          "effectiveness": 0.5,
+          "risk_ids": [
+            "R-001",
+            "R-002",
+            "R-005"
+          ]
+        },
+        {
+          "id": "C-07",
+          "name": "Encrypted Offsite Backups",
+          "category": "Corrective",
+          "cost": 4500.0,
+          "effectiveness": 0.65,
+          "risk_ids": [
+            "R-002",
+            "R-005",
+            "R-008"
+          ]
+        },
+        {
+          "id": "C-09",
+          "name": "Database Integrity Monitoring",
+          "category": "Detective",
+          "cost": 4000.0,
+          "effectiveness": 0.55,
+          "risk_ids": [
+            "R-001",
+            "R-006",
+            "R-007"
+          ]
+        },
+        {
+          "id": "C-11",
+          "name": "Centralised Logging & SIEM",
+          "category": "Detective",
+          "cost": 7500.0,
+          "effectiveness": 0.7,
+          "risk_ids": [
+            "R-001",
+            "R-002",
+            "R-003",
+            "R-005",
+            "R-006",
+            "R-007"
+          ]
+        },
+        {
+          "id": "C-12",
+          "name": "Incident Response Plan & Retainer",
+          "category": "Corrective",
+          "cost": 5000.0,
+          "effectiveness": 0.6,
+          "risk_ids": [
+            "R-001",
+            "R-002",
+            "R-003",
+            "R-005"
+          ]
+        }
+      ]
+    },
+    "compliance": {
+      "total": 31,
+      "by_framework": {
+        "iso-27001": 12,
+        "nist-csf": 12,
+        "eg-pdpl": 7
+      },
+      "sample_mappings": [
+        {
+          "id": "M-001",
+          "framework": "iso-27001",
+          "requirement": "A.8.8",
+          "requirement_title": "Management of technical vulnerabilities.",
+          "control_id": "C-02",
+          "control_name": "Web Vulnerability Scanning & Patching",
+          "risk_ids": [
+            "R-003"
+          ],
+          "risk_titles": [
+            "sql injection"
+          ],
+          "evidence": "Web Vulnerability Scanning & Patching (control C-02) addresses 1 risk(s)."
+        },
+        {
+          "id": "M-002",
+          "framework": "iso-27001",
+          "requirement": "A.8.29",
+          "requirement_title": "Security testing in development and acceptance.",
+          "control_id": "C-02",
+          "control_name": "Web Vulnerability Scanning & Patching",
+          "risk_ids": [
+            "R-003"
+          ],
+          "risk_titles": [
+            "sql injection"
+          ],
+          "evidence": "Web Vulnerability Scanning & Patching (control C-02) addresses 1 risk(s)."
+        },
+        {
+          "id": "M-003",
+          "framework": "nist-csf",
+          "requirement": "ID.RA-01",
+          "requirement_title": "Vulnerabilities in assets are identified, validated and recorded.",
+          "control_id": "C-02",
+          "control_name": "Web Vulnerability Scanning & Patching",
+          "risk_ids": [
+            "R-003"
+          ],
+          "risk_titles": [
+            "sql injection"
+          ],
+          "evidence": "Web Vulnerability Scanning & Patching (control C-02) addresses 1 risk(s)."
+        },
+        {
+          "id": "M-004",
+          "framework": "nist-csf",
+          "requirement": "PR.PS-02",
+          "requirement_title": "Software is maintained, replaced and removed.",
+          "control_id": "C-02",
+          "control_name": "Web Vulnerability Scanning & Patching",
+          "risk_ids": [
+            "R-003"
+          ],
+          "risk_titles": [
+            "sql injection"
+          ],
+          "evidence": "Web Vulnerability Scanning & Patching (control C-02) addresses 1 risk(s)."
+        },
+        {
+          "id": "M-005",
+          "framework": "eg-pdpl",
+          "requirement": "Art. 7",
+          "requirement_title": "Controllers must implement appropriate technical and organisational security measures.",
+          "control_id": "C-02",
+          "control_name": "Web Vulnerability Scanning & Patching",
+          "risk_ids": [
+            "R-003"
+          ],
+          "risk_titles": [
+            "sql injection"
+          ],
+          "evidence": "Web Vulnerability Scanning & Patching (control C-02) addresses 1 risk(s)."
+        },
+        {
+          "id": "M-006",
+          "framework": "iso-27001",
+          "requirement": "A.6.3",
+          "requirement_title": "Information security awareness, education and training.",
+          "control_id": "C-06",
+          "control_name": "Security Awareness & Phishing Training",
+          "risk_ids": [
+            "R-001",
+            "R-002",
+            "R-005"
+          ],
+          "risk_titles": [
+            "unauthorised access to medical records",
+            "ransomware",
+            "phishing malware"
+          ],
+          "evidence": "Security Awareness & Phishing Training (control C-06) addresses 3 risk(s)."
+        },
+        {
+          "id": "M-007",
+          "framework": "iso-27001",
+          "requirement": "A.7.2.2",
+          "requirement_title": "ISO/IEC 27001:2022 control",
+          "control_id": "C-06",
+          "control_name": "Security Awareness & Phishing Training",
+          "risk_ids": [
+            "R-001",
+            "R-002",
+            "R-005"
+          ],
+          "risk_titles": [
+            "unauthorised access to medical records",
+            "ransomware",
+            "phishing malware"
+          ],
+          "evidence": "Security Awareness & Phishing Training (control C-06) addresses 3 risk(s)."
+        },
+        {
+          "id": "M-008",
+          "framework": "nist-csf",
+          "requirement": "PR.AT-01",
+          "requirement_title": "Personnel are provided awareness and training.",
+          "control_id": "C-06",
+          "control_name": "Security Awareness & Phishing Training",
+          "risk_ids": [
+            "R-001",
+            "R-002",
+            "R-005"
+          ],
+          "risk_titles": [
+            "unauthorised access to medical records",
+            "ransomware",
+            "phishing malware"
+          ],
+          "evidence": "Security Awareness & Phishing Training (control C-06) addresses 3 risk(s)."
+        }
+      ]
+    },
+    "policy": {
+      "count": 4,
+      "docs": [
+        {
+          "id": "POL-001",
+          "type": "High-Level Information Security Policy",
+          "title": "Nilecare Clinics - Information Security Policy",
+          "owner": "Information Security Officer",
+          "status": "Draft",
+          "statements": 5,
+          "refs": 25,
+          "kpis": 3
+        },
+        {
+          "id": "POL-002",
+          "type": "Supporting Policy",
+          "title": "Endpoint & Malware Protection Policy",
+          "owner": "Information Security Officer",
+          "status": "Draft",
+          "statements": 4,
+          "refs": 19,
+          "kpis": 3
+        },
+        {
+          "id": "POL-003",
+          "type": "Supporting Policy",
+          "title": "Data Classification & Personal Data Protection Policy",
+          "owner": "Information Security Officer",
+          "status": "Draft",
+          "statements": 4,
+          "refs": 17,
+          "kpis": 3
+        },
+        {
+          "id": "POL-004",
+          "type": "Operational Procedure",
+          "title": "Access Review & Provisioning Procedure",
+          "owner": "Information Security Officer",
+          "status": "Draft",
+          "statements": 4,
+          "refs": 25,
+          "kpis": 2
+        }
+      ]
+    },
+    "access": {
+      "passed": 6,
+      "total": 6,
+      "tests": [
+        {
+          "id": "T-1",
+          "name": "Admin can read all resources",
+          "passed": true
+        },
+        {
+          "id": "T-2",
+          "name": "Auditor is read-only (Rule 1)",
+          "passed": true
+        },
+        {
+          "id": "T-3",
+          "name": "Financial approval restricted (Rule 2)",
+          "passed": true
+        },
+        {
+          "id": "T-4",
+          "name": "Employee cannot delete Audit Logs",
+          "passed": true
+        },
+        {
+          "id": "T-5",
+          "name": "Audit log write/delete separation (Rule 3)",
+          "passed": true
+        },
+        {
+          "id": "T-6",
+          "name": "Least privilege: Employee cannot approve",
+          "passed": true
+        }
+      ]
+    },
+    "mc_curve_top_risk": [
+      {
+        "loss": 0.0,
+        "probability_exceeding": 1.0
+      },
+      {
+        "loss": 0.0,
+        "probability_exceeding": 0.95
+      },
+      {
+        "loss": 0.0,
+        "probability_exceeding": 0.9
+      },
+      {
+        "loss": 0.0,
+        "probability_exceeding": 0.85
+      },
+      {
+        "loss": 0.0,
+        "probability_exceeding": 0.8
+      },
+      {
+        "loss": 0.0,
+        "probability_exceeding": 0.75
+      },
+      {
+        "loss": 0.0,
+        "probability_exceeding": 0.7
+      },
+      {
+        "loss": 0.0,
+        "probability_exceeding": 0.65
+      },
+      {
+        "loss": 0.0,
+        "probability_exceeding": 0.6
+      },
+      {
+        "loss": 0.0,
+        "probability_exceeding": 0.55
+      },
+      {
+        "loss": 308057.48,
+        "probability_exceeding": 0.5
+      },
+      {
+        "loss": 344108.13,
+        "probability_exceeding": 0.45
+      },
+      {
+        "loss": 360925.03,
+        "probability_exceeding": 0.4
+      },
+      {
+        "loss": 376303.5,
+        "probability_exceeding": 0.35
+      },
+      {
+        "loss": 391267.89,
+        "probability_exceeding": 0.3
+      },
+      {
+        "loss": 407788.96,
+        "probability_exceeding": 0.25
+      },
+      {
+        "loss": 426165.51,
+        "probability_exceeding": 0.2
+      },
+      {
+        "loss": 698294.22,
+        "probability_exceeding": 0.15
+      },
+      {
+        "loss": 757681.34,
+        "probability_exceeding": 0.1
+      },
+      {
+        "loss": 836239.3,
+        "probability_exceeding": 0.05
+      },
+      {
+        "loss": 1659482.65,
+        "probability_exceeding": 0.0
+      }
+    ]
+  },
+  "nilecare_hospital.json": {
+    "sample": "nilecare_hospital.json",
+    "sha256": "47922be7979428d90ae3d9bc45c96b8ab97cadb3be5f89b077f9f914767d2367",
+    "bytes": 6374,
+    "clean_provider": "local",
+    "problems": [],
+    "warnings": [],
+    "org": {
+      "name": "Nile Care",
+      "sector": "Healthcare / Hospitals",
+      "description": "Private hospital network operating three hospitals, outpatient clinics and a telemedicine service across Greater Cairo and Alexandria.",
+      "country": "Egypt",
+      "size": "Large (650 employees)",
+      "budget_egp": 60000.0
+    },
+    "counts": {
+      "assets": 8,
+      "risks": 6,
+      "flows": 4,
+      "roles": 5
+    },
+    "asset_types": [
+      "Application",
+      "Database",
+      "Endpoint",
+      "Network Device",
+      "Other",
+      "Server"
+    ],
+    "assets": [
+      {
+        "id": "A-001",
+        "name": "Electronic Health Records Database",
+        "type": "Database",
+        "owner": "Dr. Sara Amin",
+        "department": "IT",
+        "classification": "Confidential",
+        "value_egp": 1500000.0,
+        "cia_c": "High",
+        "cia_i": "High",
+        "cia_a": "High",
+        "criticality": "Critical"
+      },
+      {
+        "id": "A-002",
+        "name": "Radiology PACS Server",
+        "type": "Server",
+        "owner": "Kareem Adel",
+        "department": "Other",
+        "classification": "Confidential",
+        "value_egp": 900000.0,
+        "cia_c": "High",
+        "cia_i": "High",
+        "cia_a": "High",
+        "criticality": "Critical"
+      },
+      {
+        "id": "A-003",
+        "name": "Patient Billing & Insurance System",
+        "type": "Application",
+        "owner": "Mona Adel",
+        "department": "Finance",
+        "classification": "Restricted",
+        "value_egp": 650000.0,
+        "cia_c": "High",
+        "cia_i": "High",
+        "cia_a": "High",
+        "criticality": "Critical"
+      },
+      {
+        "id": "A-004",
+        "name": "Telemedicine Portal",
+        "type": "Application",
+        "owner": "Nourhan Salah",
+        "department": "Operations",
+        "classification": "Internal",
+        "value_egp": 420000.0,
+        "cia_c": "Medium",
+        "cia_i": "High",
+        "cia_a": "High",
+        "criticality": "High"
+      },
+      {
+        "id": "A-005",
+        "name": "Hospital WiFi & Medical IoT Network",
+        "type": "Network Device",
+        "owner": "IT Team",
+        "department": "IT",
+        "classification": "Internal",
+        "value_egp": 260000.0,
+        "cia_c": "Medium",
+        "cia_i": "Medium",
+        "cia_a": "High",
+        "criticality": "High"
+      },
+      {
+        "id": "A-006",
+        "name": "Clinical Workstations & Laptops",
+        "type": "Endpoint",
+        "owner": "Hany Mansour",
+        "department": "HR",
+        "classification": "Internal",
+        "value_egp": 380000.0,
+        "cia_c": "Medium",
+        "cia_i": "Medium",
+        "cia_a": "High",
+        "criticality": "Medium"
+      },
+      {
+        "id": "A-007",
+        "name": "Backup Storage Appliance",
+        "type": "Other",
+        "owner": "IT Team",
+        "department": "IT",
+        "classification": "Restricted",
+        "value_egp": 300000.0,
+        "cia_c": "High",
+        "cia_i": "High",
+        "cia_a": "Medium",
+        "criticality": "High"
+      },
+      {
+        "id": "A-008",
+        "name": "Pharmacy Inventory System",
+        "type": "Application",
+        "owner": "Salma Magdy",
+        "department": "Other",
+        "classification": "Internal",
+        "value_egp": 210000.0,
+        "cia_c": "Medium",
+        "cia_i": "Medium",
+        "cia_a": "Medium",
+        "criticality": "Medium"
+      }
+    ],
+    "risks": [
+      {
+        "id": "R-001",
+        "title": "EHR patient data breach",
+        "asset_id": "A-001",
+        "likelihood": 4,
+        "impact": 5,
+        "inherent": 20,
+        "band": "Critical",
+        "residual": 6,
+        "residual_band": "Moderate",
+        "sle": 600000.0,
+        "ale": 300000.0,
+        "poisson_p1": 0.393469,
+        "mc_p90": 704024.53,
+        "mc_mean": 282913.86,
+        "mc_p95": 1221444.68
+      },
+      {
+        "id": "R-002",
+        "title": "Ransomware on radiology PACS",
+        "asset_id": "A-002",
+        "likelihood": 3,
+        "impact": 5,
+        "inherent": 15,
+        "band": "High",
+        "residual": 6,
+        "residual_band": "Moderate",
+        "sle": 450000.0,
+        "ale": 225000.0,
+        "poisson_p1": 0.393469,
+        "mc_p90": 543933.8,
+        "mc_mean": 236257.22,
+        "mc_p95": 894887.46
+      },
+      {
+        "id": "R-003",
+        "title": "Telemedicine portal session hijacking",
+        "asset_id": "A-004",
+        "likelihood": 4,
+        "impact": 4,
+        "inherent": 16,
+        "band": "High",
+        "residual": 6,
+        "residual_band": "Moderate",
+        "sle": 84000.0,
+        "ale": 67200.0,
+        "poisson_p1": 0.550671,
+        "mc_p90": 171563.38,
+        "mc_mean": 66442.59,
+        "mc_p95": 188588.33
+      },
+      {
+        "id": "R-004",
+        "title": "Insurance billing fraud",
+        "asset_id": "A-003",
+        "likelihood": 3,
+        "impact": 4,
+        "inherent": 12,
+        "band": "High",
+        "residual": 3,
+        "residual_band": "Low",
+        "sle": 162500.0,
+        "ale": 97500.0,
+        "poisson_p1": 0.451188,
+        "mc_p90": 310091.57,
+        "mc_mean": 99485.56,
+        "mc_p95": 336800.21
+      },
+      {
+        "id": "R-005",
+        "title": "Medical IoT network compromise",
+        "asset_id": "A-005",
+        "likelihood": 3,
+        "impact": 4,
+        "inherent": 12,
+        "band": "High",
+        "residual": 3,
+        "residual_band": "Low",
+        "sle": 91000.0,
+        "ale": 63700.0,
+        "poisson_p1": 0.503415,
+        "mc_p90": 176988.58,
+        "mc_mean": 60930.21,
+        "mc_p95": 191964.14
+      },
+      {
+        "id": "R-006",
+        "title": "Backup data loss or theft",
+        "asset_id": "A-007",
+        "likelihood": 2,
+        "impact": 4,
+        "inherent": 8,
+        "band": "Moderate",
+        "residual": 3,
+        "residual_band": "Low",
+        "sle": 120000.0,
+        "ale": 36000.0,
+        "poisson_p1": 0.259182,
+        "mc_p90": 127550.91,
+        "mc_mean": 38324.37,
+        "mc_p95": 140430.34
+      }
+    ],
+    "summary": {
+      "risk_count": 6,
+      "total_annual_loss_expectancy": 789400.0,
+      "average_inherent_score": 13.83,
+      "average_residual_score": 4.5,
+      "risk_reduction_percent": 67.5
+    },
+    "selection": {
+      "budget": 60000.0,
+      "chosen_count": 10,
+      "total_cost": 58000.0,
+      "remaining": 2000.0,
+      "utilization": 96.67,
+      "chosen": [
+        {
+          "id": "C-01",
+          "name": "Web Application Firewall (WAF)",
+          "category": "Preventive",
+          "cost": 8000.0,
+          "effectiveness": 0.75,
+          "risk_ids": [
+            "R-003"
+          ]
+        },
+        {
+          "id": "C-03",
+          "name": "Data Loss Prevention (DLP) & Masking",
+          "category": "Preventive",
+          "cost": 7000.0,
+          "effectiveness": 0.7,
+          "risk_ids": [
+            "R-001",
+            "R-004",
+            "R-005"
+          ]
+        },
+        {
+          "id": "C-04",
+          "name": "Privileged Access Management (PAM)",
+          "category": "Preventive",
+          "cost": 9000.0,
+          "effectiveness": 0.8,
+          "risk_ids": [
+            "R-001",
+            "R-004",
+            "R-005"
+          ]
+        },
+        {
+          "id": "C-05",
+          "name": "Endpoint Detection & Response (EDR)",
+          "category": "Detective",
+          "cost": 6500.0,
+          "effectiveness": 0.7,
+          "risk_ids": [
+            "R-002"
+          ]
+        },
+        {
+          "id": "C-06",
+          "name": "Security Awareness & Phishing Training",
+          "category": "Preventive",
+          "cost": 3000.0,
+          "effectiveness": 0.5,
+          "risk_ids": [
+            "R-001",
+            "R-002",
+            "R-004",
+            "R-005"
+          ]
+        },
+        {
+          "id": "C-07",
+          "name": "Encrypted Offsite Backups",
+          "category": "Corrective",
+          "cost": 4500.0,
+          "effectiveness": 0.65,
+          "risk_ids": [
+            "R-001",
+            "R-002",
+            "R-003",
+            "R-006"
+          ]
+        },
+        {
+          "id": "C-09",
+          "name": "Database Integrity Monitoring",
+          "category": "Detective",
+          "cost": 4000.0,
+          "effectiveness": 0.55,
+          "risk_ids": [
+            "R-001",
+            "R-004",
+            "R-005"
+          ]
+        },
+        {
+          "id": "C-10",
+          "name": "Physical Security & CCTV",
+          "category": "Preventive",
+          "cost": 3500.0,
+          "effectiveness": 0.5,
+          "risk_ids": [
+            "R-001",
+            "R-003",
+            "R-006"
+          ]
+        },
+        {
+          "id": "C-11",
+          "name": "Centralised Logging & SIEM",
+          "category": "Detective",
+          "cost": 7500.0,
+          "effectiveness": 0.7,
+          "risk_ids": [
+            "R-001",
+            "R-002",
+            "R-003",
+            "R-004",
+            "R-005"
+          ]
+        },
+        {
+          "id": "C-12",
+          "name": "Incident Response Plan & Retainer",
+          "category": "Corrective",
+          "cost": 5000.0,
+          "effectiveness": 0.6,
+          "risk_ids": [
+            "R-001",
+            "R-002",
+            "R-003",
+            "R-004",
+            "R-005",
+            "R-006"
+          ]
+        }
+      ]
+    },
+    "compliance": {
+      "total": 56,
+      "by_framework": {
+        "iso-27001": 23,
+        "nist-csf": 19,
+        "eg-pdpl": 14
+      },
+      "sample_mappings": [
+        {
+          "id": "M-001",
+          "framework": "iso-27001",
+          "requirement": "A.8.20",
+          "requirement_title": "Networks security.",
+          "control_id": "C-01",
+          "control_name": "Web Application Firewall (WAF)",
+          "risk_ids": [
+            "R-003"
+          ],
+          "risk_titles": [
+            "Telemedicine portal session hijacking"
+          ],
+          "evidence": "Web Application Firewall (WAF) (control C-01) addresses 1 risk(s)."
+        },
+        {
+          "id": "M-002",
+          "framework": "iso-27001",
+          "requirement": "A.8.21",
+          "requirement_title": "Security of network services.",
+          "control_id": "C-01",
+          "control_name": "Web Application Firewall (WAF)",
+          "risk_ids": [
+            "R-003"
+          ],
+          "risk_titles": [
+            "Telemedicine portal session hijacking"
+          ],
+          "evidence": "Web Application Firewall (WAF) (control C-01) addresses 1 risk(s)."
+        },
+        {
+          "id": "M-003",
+          "framework": "iso-27001",
+          "requirement": "A.8.22",
+          "requirement_title": "Segregation of networks.",
+          "control_id": "C-01",
+          "control_name": "Web Application Firewall (WAF)",
+          "risk_ids": [
+            "R-003"
+          ],
+          "risk_titles": [
+            "Telemedicine portal session hijacking"
+          ],
+          "evidence": "Web Application Firewall (WAF) (control C-01) addresses 1 risk(s)."
+        },
+        {
+          "id": "M-004",
+          "framework": "nist-csf",
+          "requirement": "PR.PS-05",
+          "requirement_title": "Network integrity is protected (e.g. firewalls).",
+          "control_id": "C-01",
+          "control_name": "Web Application Firewall (WAF)",
+          "risk_ids": [
+            "R-003"
+          ],
+          "risk_titles": [
+            "Telemedicine portal session hijacking"
+          ],
+          "evidence": "Web Application Firewall (WAF) (control C-01) addresses 1 risk(s)."
+        },
+        {
+          "id": "M-005",
+          "framework": "nist-csf",
+          "requirement": "DE.CF-07",
+          "requirement_title": "Threat intelligence is used to detect events.",
+          "control_id": "C-01",
+          "control_name": "Web Application Firewall (WAF)",
+          "risk_ids": [
+            "R-003"
+          ],
+          "risk_titles": [
+            "Telemedicine portal session hijacking"
+          ],
+          "evidence": "Web Application Firewall (WAF) (control C-01) addresses 1 risk(s)."
+        },
+        {
+          "id": "M-006",
+          "framework": "eg-pdpl",
+          "requirement": "Art. 7",
+          "requirement_title": "Controllers must implement appropriate technical and organisational security measures.",
+          "control_id": "C-01",
+          "control_name": "Web Application Firewall (WAF)",
+          "risk_ids": [
+            "R-003"
+          ],
+          "risk_titles": [
+            "Telemedicine portal session hijacking"
+          ],
+          "evidence": "Web Application Firewall (WAF) (control C-01) addresses 1 risk(s)."
+        },
+        {
+          "id": "M-007",
+          "framework": "iso-27001",
+          "requirement": "A.8.10",
+          "requirement_title": "Information deletion.",
+          "control_id": "C-03",
+          "control_name": "Data Loss Prevention (DLP) & Masking",
+          "risk_ids": [
+            "R-001",
+            "R-004",
+            "R-005"
+          ],
+          "risk_titles": [
+            "EHR patient data breach",
+            "Insurance billing fraud",
+            "Medical IoT network compromise"
+          ],
+          "evidence": "Data Loss Prevention (DLP) & Masking (control C-03) addresses 3 risk(s)."
+        },
+        {
+          "id": "M-008",
+          "framework": "iso-27001",
+          "requirement": "A.8.11",
+          "requirement_title": "Data masking.",
+          "control_id": "C-03",
+          "control_name": "Data Loss Prevention (DLP) & Masking",
+          "risk_ids": [
+            "R-001",
+            "R-004",
+            "R-005"
+          ],
+          "risk_titles": [
+            "EHR patient data breach",
+            "Insurance billing fraud",
+            "Medical IoT network compromise"
+          ],
+          "evidence": "Data Loss Prevention (DLP) & Masking (control C-03) addresses 3 risk(s)."
+        }
+      ]
+    },
+    "policy": {
+      "count": 4,
+      "docs": [
+        {
+          "id": "POL-001",
+          "type": "High-Level Information Security Policy",
+          "title": "Nile Care - Information Security Policy",
+          "owner": "Information Security Officer",
+          "status": "Draft",
+          "statements": 5,
+          "refs": 43,
+          "kpis": 3
+        },
+        {
+          "id": "POL-002",
+          "type": "Supporting Policy",
+          "title": "Data Classification & Personal Data Protection Policy",
+          "owner": "Information Security Officer",
+          "status": "Draft",
+          "statements": 4,
+          "refs": 36,
+          "kpis": 3
+        },
+        {
+          "id": "POL-003",
+          "type": "Supporting Policy",
+          "title": "Physical & Environmental Security Policy",
+          "owner": "Information Security Officer",
+          "status": "Draft",
+          "statements": 3,
+          "refs": 41,
+          "kpis": 3
+        },
+        {
+          "id": "POL-004",
+          "type": "Operational Procedure",
+          "title": "Incident Response & Escalation Procedure",
+          "owner": "Information Security Officer",
+          "status": "Draft",
+          "statements": 6,
+          "refs": 43,
+          "kpis": 2
+        }
+      ]
+    },
+    "access": {
+      "passed": 6,
+      "total": 6,
+      "tests": [
+        {
+          "id": "T-1",
+          "name": "Admin can read all resources",
+          "passed": true
+        },
+        {
+          "id": "T-2",
+          "name": "Auditor is read-only (Rule 1)",
+          "passed": true
+        },
+        {
+          "id": "T-3",
+          "name": "Financial approval restricted (Rule 2)",
+          "passed": true
+        },
+        {
+          "id": "T-4",
+          "name": "Employee cannot delete Audit Logs",
+          "passed": true
+        },
+        {
+          "id": "T-5",
+          "name": "Audit log write/delete separation (Rule 3)",
+          "passed": true
+        },
+        {
+          "id": "T-6",
+          "name": "Least privilege: Employee cannot approve",
+          "passed": true
+        }
+      ]
+    },
+    "mc_curve_top_risk": [
+      {
+        "loss": 0.0,
+        "probability_exceeding": 1.0
+      },
+      {
+        "loss": 0.0,
+        "probability_exceeding": 0.95
+      },
+      {
+        "loss": 0.0,
+        "probability_exceeding": 0.9
+      },
+      {
+        "loss": 0.0,
+        "probability_exceeding": 0.85
+      },
+      {
+        "loss": 0.0,
+        "probability_exceeding": 0.8
+      },
+      {
+        "loss": 0.0,
+        "probability_exceeding": 0.75
+      },
+      {
+        "loss": 0.0,
+        "probability_exceeding": 0.7
+      },
+      {
+        "loss": 0.0,
+        "probability_exceeding": 0.65
+      },
+      {
+        "loss": 0.0,
+        "probability_exceeding": 0.6
+      },
+      {
+        "loss": 0.0,
+        "probability_exceeding": 0.55
+      },
+      {
+        "loss": 0.0,
+        "probability_exceeding": 0.5
+      },
+      {
+        "loss": 0.0,
+        "probability_exceeding": 0.45
+      },
+      {
+        "loss": 0.0,
+        "probability_exceeding": 0.4
+      },
+      {
+        "loss": 496765.7,
+        "probability_exceeding": 0.35
+      },
+      {
+        "loss": 544834.79,
+        "probability_exceeding": 0.3
+      },
+      {
+        "loss": 576252.27,
+        "probability_exceeding": 0.25
+      },
+      {
+        "loss": 613222.82,
+        "probability_exceeding": 0.2
+      },
+      {
+        "loss": 646628.88,
+        "probability_exceeding": 0.15
+      },
+      {
+        "loss": 704024.53,
+        "probability_exceeding": 0.1
+      },
+      {
+        "loss": 1221444.68,
+        "probability_exceeding": 0.05
+      },
+      {
+        "loss": 2407555.08,
+        "probability_exceeding": 0.0
+      }
+    ]
+  }
+}

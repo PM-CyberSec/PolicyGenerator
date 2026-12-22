@@ -1,0 +1,137 @@
+{
+  "Private hospital": {
+    "source": "heuristic",
+    "confidence": 0.89,
+    "org": {
+      "name": "NileCare",
+      "sector": "Healthcare",
+      "description": "A 40-bed private hospital in Cairo called NileCare with 120 staff. It runs an electronic health records (EHR) system, a radiology PACS server, a patient appointment portal, clinic Wi-Fi, staff laptops, a backup appliance and Microsoft 365 email. Budget is 45,000 EGP.",
+      "country": "Egypt",
+      "size": "Medium (120 people)",
+      "budget_egp": 45000.0
+    },
+    "counts": {
+      "assets": 7,
+      "risks": 7,
+      "data_flows": 5,
+      "roles": 7
+    },
+    "assets": [
+      "Electronic Health Records (EHR) Database",
+      "Medical Imaging (PACS) Server",
+      "Backup Storage Appliance",
+      "Clinic / Office Wi-Fi & Network",
+      "Corporate Email (M365 / Google Workspace)",
+      "Staff Endpoints & Laptops",
+      "Patient Portal & Appointment App"
+    ],
+    "assumptions": [
+      "Detected sector: Healthcare (6 keyword matches).",
+      "Inferred organization size: Medium (120 people).",
+      "Assumed country: Egypt.",
+      "Inferred 7 asset(s) and 7 risk input(s) from the scenario.",
+      "Asset values, likelihood, impact and exposure factor are conservative planning estimates. Review and adjust them before approval."
+    ],
+    "problems": []
+  },
+  "E-commerce store": {
+    "source": "heuristic",
+    "confidence": 0.85,
+    "org": {
+      "name": "NileCart",
+      "sector": "Retail / E-Commerce",
+      "description": "An online electronics store in Egypt called NileCart with 30 employees. It has a public web storefront, a mobile app, a payment gateway, a customer orders database, warehouse inventory system and marketing analytics. Security budget is 30,000 EGP.",
+      "country": "Egypt",
+      "size": "Medium (30 people)",
+      "budget_egp": 30000.0
+    },
+    "counts": {
+      "assets": 6,
+      "risks": 6,
+      "data_flows": 6,
+      "roles": 7
+    },
+    "assets": [
+      "Payment Gateway Service",
+      "Customer & Orders Database",
+      "Analytics & Reporting Warehouse",
+      "Inventory & POS System",
+      "Mobile Application",
+      "Public Web Storefront"
+    ],
+    "assumptions": [
+      "Detected sector: Retail / E-Commerce (1 keyword matches).",
+      "Inferred organization size: Medium (30 people).",
+      "Assumed country: Egypt.",
+      "Inferred 6 asset(s) and 6 risk input(s) from the scenario.",
+      "Asset values, likelihood, impact and exposure factor are conservative planning estimates. Review and adjust them before approval."
+    ],
+    "problems": []
+  },
+  "Fintech startup": {
+    "source": "heuristic",
+    "confidence": 0.81,
+    "org": {
+      "name": "Financial Services Organization",
+      "sector": "Financial Services",
+      "description": "A fintech startup in Dubai with 25 employees offering a mobile wallet. It hosts its platform on AWS, uses an identity provider for SSO, has a core ledger database, an API gateway and partner integrations. Security budget is 50,000 EGP.",
+      "country": "Egypt",
+      "size": "Small (25 people)",
+      "budget_egp": 50000.0
+    },
+    "counts": {
+      "assets": 5,
+      "risks": 5,
+      "data_flows": 3,
+      "roles": 7
+    },
+    "assets": [
+      "Core Banking / Ledger Database",
+      "Payment Gateway Service",
+      "Cloud Infrastructure (IaaS / PaaS)",
+      "Identity Provider (SSO / Active Directory)",
+      "API Gateway"
+    ],
+    "assumptions": [
+      "Detected sector: Financial Services (3 keyword matches).",
+      "Inferred organization size: Small (25 people).",
+      "Assumed country: Egypt.",
+      "Inferred 5 asset(s) and 5 risk input(s) from the scenario.",
+      "Asset values, likelihood, impact and exposure factor are conservative planning estimates. Review and adjust them before approval."
+    ],
+    "problems": []
+  },
+  "University": {
+    "source": "heuristic",
+    "confidence": 0.81,
+    "org": {
+      "name": "Education Organization",
+      "sector": "Education",
+      "description": "A university campus with 5,000 students and 300 staff. It uses a student information system, a learning management system (LMS), campus Wi-Fi, staff laptops and email. It also stores student records and exam results. Budget is 60,000 EGP.",
+      "country": "Egypt",
+      "size": "Large (5000 people)",
+      "budget_egp": 60000.0
+    },
+    "counts": {
+      "assets": 5,
+      "risks": 5,
+      "data_flows": 2,
+      "roles": 7
+    },
+    "assets": [
+      "Clinic / Office Wi-Fi & Network",
+      "Corporate Email (M365 / Google Workspace)",
+      "Staff Endpoints & Laptops",
+      "Learning Management System (LMS)",
+      "Student Information System"
+    ],
+    "assumptions": [
+      "Detected sector: Education (5 keyword matches).",
+      "Inferred organization size: Large (5000 people).",
+      "Assumed country: Egypt.",
+      "Inferred 5 asset(s) and 5 risk input(s) from the scenario.",
+      "Asset values, likelihood, impact and exposure factor are conservative planning estimates. Review and adjust them before approval."
+    ],
+    "problems": []
+  }
+}
